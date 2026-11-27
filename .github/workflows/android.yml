@@ -57,6 +57,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The default asks for the old "tools" package, which newer runner images
+          # (cmdline-tools 16+) no longer have, so the step fails. Ask only for what exists.
+          packages: 'platform-tools'
 
       - name: Install Android SDK packages
         run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
