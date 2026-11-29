@@ -84,6 +84,63 @@ public class UpdaterPlugin extends Plugin {
         }).start();
     }
 
+    /** { allowed } — whether Android already lets this app install updates ("Install unknown apps"). */
+    @PluginMethod
+    public void canInstall(PluginCall call) {
+        boolean ok = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
+                || getContext().getPackageManager().canRequestPackageInstalls();
+        JSObject r = new JSObject();
+        r.put("allowed", ok);
+        call.resolve(r);
+    }
+
+    /** Opens the "Install unknown apps" switch for this app. */
+    @PluginMethod
+    public void openInstallSettings(PluginCall call) {
+        try {
+            Context ctx = getContext();
+            Intent perm = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + ctx.getPackageName()));
+            perm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(perm);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Could not open settings", e);
+        }
+    }
+
+    /** Polls DownloadManager and fires "downloadProgress" { pct } (0-100, or -1 if the size is unknown). */
+    private void watchProgress(final DownloadManager dm, final long id) {
+        new Thread(() -> {
+            int last = -2;
+            while (true) {
+                int pct = -1;
+                int status = -1;
+                android.database.Cursor cur = null;
+                try {
+                    cur = dm.query(new DownloadManager.Query().setFilterById(id));
+                    if (cur == null || !cur.moveToFirst()) return;
+                    status = cur.getInt(cur.getColumnIndex(DownloadManager.COLUMN_STATUS));
+                    long done = cur.getLong(cur.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                    long total = cur.getLong(cur.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                    if (total > 0) pct = (int) Math.min(100, (done * 100) / total);
+                } catch (Exception e) {
+                    return;
+                } finally {
+                    if (cur != null) cur.close();
+                }
+                if (pct != last) {
+                    JSObject ev = new JSObject();
+                    ev.put("pct", pct);
+                    notifyListeners("downloadProgress", ev);
+                    last = pct;
+                }
+                if (status == DownloadManager.STATUS_SUCCESSFUL || status == DownloadManager.STATUS_FAILED) return;
+                try { Thread.sleep(300); } catch (InterruptedException ie) { return; }
+            }
+        }).start();
+    }
+
     @PluginMethod
     public void downloadAndInstall(final PluginCall call) {
         final String url = call.getString("url");
@@ -114,6 +171,7 @@ public class UpdaterPlugin extends Plugin {
             req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             req.setDestinationInExternalFilesDir(ctx, null, "update.apk");
             final long id = dm.enqueue(req);
+            watchProgress(dm, id);
 
             BroadcastReceiver onDone = new BroadcastReceiver() {
                 @Override

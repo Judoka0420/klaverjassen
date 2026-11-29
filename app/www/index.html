@@ -184,6 +184,28 @@
   #ruleText{text-align:left;font-size:13px;line-height:1.6;max-height:66vh;overflow:auto}
   #ruleText h3{color:var(--gold);margin:12px 0 4px;font-size:14px}
   table.vt{border-collapse:collapse;font-size:12px;margin:4px 0}table.vt td{border:1px solid var(--panelbd);padding:2px 7px;text-align:center}
+  /* confirmation dialog (Material: title, body, text buttons at the end, confirming action last) */
+  .modal.dialog{text-align:left;max-width:340px;padding:24px 24px 16px}
+  .modal.dialog h2{font-size:20px;margin:0 0 12px}
+  .modal.dialog p{margin:0 0 16px;font-size:14px}
+  .dlgacts{display:flex;justify-content:flex-end;gap:8px}
+  .txtbtn{background:none;border:0;color:var(--gold);font-family:inherit;font-size:15px;font-weight:700;min-height:48px;min-width:64px;padding:0 14px;border-radius:999px;cursor:pointer}
+  .txtbtn:hover{background:var(--pophov)}
+  .txtbtn:focus-visible,.updbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  /* update banner (update.js): bottom of the screen, above everything, never a dialog */
+  .updbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;max-width:520px;margin:0 auto;
+     display:none;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 12px 12px 16px;background:var(--pop);color:var(--txt);
+     border:1px solid var(--panelbd);border-radius:12px;box-shadow:0 8px 24px #0009;font-size:14px;line-height:1.4}
+  .updbar.show{display:flex}
+  .updmsg{flex:1 1 200px;min-width:0}
+  .updtrack{height:4px;border-radius:2px;background:var(--panelbd);margin-top:8px;overflow:hidden}
+  .updfill{height:100%;background:var(--gold);transition:width .3s}
+  .updfill.indet{width:30%;animation:updslide 1.2s ease-in-out infinite}
+  @keyframes updslide{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+  @media (prefers-reduced-motion:reduce){.updfill.indet{animation:none;width:100%;opacity:.5}}
+  .updacts{display:flex;gap:4px;margin-left:auto}
+  .updbtn{background:none;border:0;color:var(--gold);font-family:inherit;font-size:14px;font-weight:700;min-height:48px;padding:0 12px;border-radius:999px;cursor:pointer}
+  .updbtn.primary{background:var(--gold);color:var(--goldink);padding:0 18px}
   @media(max-width:900px){#side{display:none}#cheat{width:210px}}
   /* phones: compact 2-row topbar + on-screen popover anchored to the whole bar */
   @media(max-width:600px){
@@ -294,6 +316,7 @@ let myDiff=localStorage.getItem('kj_diff')||'normal';
 // Wire a freshly-created transport to the UI. Same event names the old socket used.
 function bindNet(n){
   net=n;
+  document.dispatchEvent(new Event('kj:table'));   // update.js: never offer an install while a table exists
   n.on('joined',({code})=>{ closeModal('welcome'); });
   n.on('state',(s)=>{
     if(s){
@@ -311,6 +334,8 @@ function teardownNet(){ if(net){ try{net.close&&net.close();}catch(e){} net=null
 /* ---------- welcome: choose a mode ---------- */
 function showWelcome(){
   if(document.getElementById('m-welcome')) return;
+  closeModal('leave');
+  setTimeout(()=>document.dispatchEvent(new Event('kj:welcome')),0);   // update.js may offer an update now
   const params=new URLSearchParams(location.search);
   const preCode=(params.get('room')||'').toUpperCase();
   const ov=modal('welcome',`
@@ -614,7 +639,34 @@ function applyTheme(t,announce){
 }
 document.querySelectorAll('.theme-opt').forEach(o=>o.onclick=e=>{ e.stopPropagation(); applyTheme(o.dataset.theme,true); });
 applyTheme(theme);
-document.getElementById('leaveBtn').onclick=()=>{ if(confirm('Leave this table?')){ net.emit('leave'); history.replaceState(null,'','/'); } };
+/* ---------- leave: a real dialog with verbs, not confirm()'s OK/Cancel ---------- */
+function leaveTable(){ closeModal('leave'); if(net){ net.emit('leave'); history.replaceState(null,'','/'); } }
+function askLeave(){
+  if(!net) return;
+  if(openOverlays['leave']) return;
+  const body = net.solo ? 'Your match against the bots ends.'
+             : net.isHost ? 'The table closes for everyone.'
+             : 'You’ll leave this match.';
+  const ov=modal('leave',`<h2>Leave this table?</h2><p>${body}</p>
+    <div class="dlgacts"><button class="txtbtn" id="leaveNo">Cancel</button><button class="txtbtn" id="leaveYes">Leave</button></div>`);
+  ov.querySelector('.modal').classList.add('dialog');
+  ov.querySelector('#leaveNo').onclick=()=>closeModal('leave');
+  ov.querySelector('#leaveYes').onclick=leaveTable;
+  ov.onclick=e=>{ if(e.target===ov) closeModal('leave'); };   // tap outside = Cancel
+  ov.querySelector('#leaveNo').focus();
+}
+document.getElementById('leaveBtn').onclick=askLeave;
+
+/* ---------- Android back (called from MainActivity; true = handled, false = let the app go to the background) ----------
+   Order: View menu, then the topmost closable dialog, then during a table "Leave this table?". */
+window.kjAtTable=()=>!!net;
+window.kjBack=function(){
+  if(viewPop.classList.contains('open')){ openView(false); return true; }
+  if(openOverlays['leave']){ closeModal('leave'); return true; }
+  if(openOverlays['rules']){ closeModal('rules'); return true; }
+  if(net){ askLeave(); return true; }
+  return false;   // welcome screen
+};
 
 /* rules modal */
 document.getElementById('rulesbtn').onclick=()=>{
