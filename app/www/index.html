@@ -81,6 +81,9 @@
   #sp-2{top:10px;left:50%;transform:translateX(-50%)}
   #sp-1{left:14px;top:50%;transform:translateY(-50%)}
   #sp-3{right:14px;top:50%;transform:translateY(-50%)}
+  /* side seats keep their full-hand height (8 backs = 146 px + name + tag) with the name at the bottom,
+     so the name stays put as the backs run out instead of sliding up into the played cards */
+  #sp-1,#sp-3{min-height:206px;justify-content:flex-end}
   #sp-0{bottom:8px;left:50%;transform:translateX(-50%);z-index:37}   /* your own seat stays above the last-trick box */
   .teamtag{font-size:12px;letter-spacing:.3px;padding:1px 8px;border-radius:999px;background:#000a}
   #trumpBadge .teamtag{background:none;padding:0;font-size:11px;letter-spacing:.08em}
