@@ -32,6 +32,14 @@ The rules (`engine.js`) and game flow (`game-room.js`) are the **same files the 
 server uses** — `sync-assets.js` copies them in so the app can never drift from the
 server implementation.
 
+The Android app is locked to portrait (`android:screenOrientation="portrait"` in
+`AndroidManifest.xml`): the table is laid out for a phone held upright. The web version
+(GitHub Pages) is not locked.
+
+Native helpers in `android/app/src/main/java/hu/shareline/klaverjassen/`: `MainActivity`
+(Android back asks the page's `window.kjBack()` first), `UpdaterPlugin` (self-update) and
+`ShareTextPlugin` (share sheet for the table code).
+
 ## Test in a browser (fastest)
 
 ```bash

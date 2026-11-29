@@ -81,7 +81,7 @@
   #sp-2{top:10px;left:50%;transform:translateX(-50%)}
   #sp-1{left:14px;top:50%;transform:translateY(-50%)}
   #sp-3{right:14px;top:50%;transform:translateY(-50%)}
-  #sp-0{bottom:8px;left:50%;transform:translateX(-50%)}
+  #sp-0{bottom:8px;left:50%;transform:translateX(-50%);z-index:37}   /* your own seat stays above the last-trick box */
   .teamtag{font-size:12px;letter-spacing:.3px;padding:1px 8px;border-radius:999px;background:#000a}
   #trumpBadge .teamtag{background:none;padding:0;font-size:11px;letter-spacing:.08em}
   .backrow{display:flex}.backrow.vert{flex-direction:column}
@@ -121,23 +121,28 @@
   .card .rk{position:absolute;top:3px;left:5px;font-size:15px;line-height:1}
   .card .rk.b{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
   .card .big{font-size:30px}.card.red{color:var(--red)}
-  #handbar{background:var(--panel);border-top:1px solid var(--panelbd);padding:12px 10px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
-  #hand{display:flex;justify-content:center;flex-wrap:wrap;gap:0}
-  #hand .card{width:66px;height:94px;margin-left:-14px;cursor:default;transition:transform .12s,box-shadow .12s;border-radius:8px}
+  #handbar{background:var(--panel);border-top:1px solid var(--panelbd);padding:12px 6px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  /* one row, always: the overlap grows with the number of cards and shrinks with the width (each card keeps at least 40 px visible) */
+  #hand{--n:8;--cw:66px;display:flex;justify-content:center;flex-wrap:nowrap;gap:0;width:100%}
+  @media(max-width:599px){#hand{--cw:62px}#hand .card{width:62px;height:88px}}
+  #hand .card{width:66px;height:94px;margin-left:clamp(calc(40px - var(--cw)), calc((100% - var(--n) * var(--cw)) / (var(--n) - 1)), -14px);cursor:default;transition:transform .12s,box-shadow .12s;border-radius:8px}
   #hand .card:first-child{margin-left:0}#hand .card .big{font-size:34px}
   #hand .card.legal{cursor:pointer;box-shadow:0 0 0 2px var(--gold),0 3px 8px #0007}
-  #hand .card.legal:hover{transform:translateY(-16px)}
+  @media(hover:hover){#hand .card.legal:hover{transform:translateY(-16px)}}
+  #hand .card.legal:active{transform:translateY(-10px)}
+  .btn:active,.tbtn:active,.diffbtn:active,.theme-opt:active,.pop-row:active,.lseat:active,#rulesbtn:active,.txtbtn:active,.updbtn:active{filter:brightness(1.18)}
+  .suitbtn:active{transform:translateY(-4px);border-color:var(--gold)}
   #hand .card.illegal{filter:brightness(.6) saturate(.6)}
   #handlabel{font-size:12px;color:var(--dim);min-height:16px;text-align:center}
   #side{width:290px;background:var(--panel);border-left:1px solid var(--panelbd);display:flex;flex-direction:column}
   #side h1{font-size:16px;margin:0;padding:12px 14px;border-bottom:1px solid var(--panelbd)}
   #side h1 small{display:block;font-size:12px;color:var(--dim);font-weight:400}
   #log{flex:1;overflow:auto;padding:10px 12px;font-size:12.5px;line-height:1.5}
-  #log .entry{padding:5px 8px;border-radius:6px;margin-bottom:5px;background:var(--logbg);border-left:3px solid var(--panelbd)}
-  #log .entry.roem{border-left-color:var(--gold);background:var(--roembg)}
-  #log .entry.deal{border-left-color:var(--we);background:var(--dealbg)}
-  #log .entry.nat{border-left-color:var(--red);background:var(--natbg)}
-  #log .entry b{color:var(--gold)}
+  .logl .entry{padding:5px 8px;border-radius:6px;margin-bottom:5px;background:var(--logbg);border-left:3px solid var(--panelbd)}
+  .logl .entry.roem{border-left-color:var(--gold);background:var(--roembg)}
+  .logl .entry.deal{border-left-color:var(--we);background:var(--dealbg)}
+  .logl .entry.nat{border-left-color:var(--red);background:var(--natbg)}
+  .logl .entry b{color:var(--gold)}
   #rulesbtn{margin:0;border:0;border-top:1px solid var(--panelbd);background:var(--btn);color:var(--txt);min-height:48px;padding:0 9px;cursor:pointer;font-size:13px}#rulesbtn:hover{background:var(--btnhov)}
   #toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--goldink);font-weight:800;padding:8px 18px;border-radius:999px;box-shadow:0 4px 16px #0008;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:40;font-size:14px}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}
@@ -158,7 +163,8 @@
   .sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--panelbd)}
   .suitbtns{display:flex;gap:12px;justify-content:center}
   .suitbtn{width:66px;height:84px;border-radius:10px;background:var(--card);border:2px solid transparent;font-size:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s,border-color .1s;box-shadow:0 3px 8px #0006}
-  .suitbtn:hover{transform:translateY(-6px);border-color:var(--gold)}.suitbtn.red{color:var(--red)}.suitbtn.black{color:var(--black)}
+  @media(hover:hover){.suitbtn:hover{transform:translateY(-6px);border-color:var(--gold)}}
+  .suitbtn.red{color:var(--red)}.suitbtn.black{color:var(--black)}
   .summary{text-align:left;font-size:13.5px;line-height:1.7;background:var(--logbg);border-radius:10px;padding:12px 16px;margin:8px 0 16px}
   .summary .row{display:flex;justify-content:space-between}.summary .big{font-size:16px;font-weight:800}
   .win{color:#7ee0a0}.lose{color:#ff8a8a}
@@ -170,6 +176,7 @@
   .lseat.taken{cursor:default;opacity:.9}
   .lseat .pos{font-size:12px;color:var(--dim)}.lseat .who{font-weight:700;font-size:14px;margin-top:3px}
   .lseat.t0 .pos{color:var(--we)}.lseat.t1 .pos{color:var(--they)}
+  .sharerow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
   .codebig{font-size:34px;font-weight:900;letter-spacing:8px;color:var(--gold);margin:2px 0}
   .diffrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin:10px 0 4px}
   .difflbl{font-size:12px;color:var(--dim);font-weight:600}
@@ -192,7 +199,7 @@
   .cheat-arrow{font-size:12px;color:var(--dim);margin:4px 0 0}
   .cheat-roem{margin-top:8px;padding-top:7px;border-top:1px solid var(--panelbd);font-size:12px;line-height:1.5;color:var(--dim)}.cheat-roem b{color:var(--txt)}
   #ruleText{text-align:left;font-size:13px;line-height:1.6;max-height:66vh;overflow:auto}
-  #ruleText h3{color:var(--gold);margin:12px 0 4px;font-size:14px}
+  #ruleText h3,.sheet-body h3{color:var(--gold);margin:12px 0 4px;font-size:14px}
   table.vt{border-collapse:collapse;font-size:12px;margin:4px 0}table.vt td{border:1px solid var(--panelbd);padding:2px 7px;text-align:center}
   /* confirmation dialog (Material: title, body, text buttons at the end, confirming action last) */
   .modal.dialog{text-align:left;max-width:340px;padding:24px 24px 16px}
@@ -216,7 +223,29 @@
   .updacts{display:flex;gap:4px;margin-left:auto}
   .updbtn{background:none;border:0;color:var(--gold);font-family:inherit;font-size:14px;font-weight:700;min-height:48px;padding:0 12px;border-radius:999px;cursor:pointer}
   .updbtn.primary{background:var(--gold);color:var(--goldink);padding:0 18px}
-  @media(max-width:900px){#side{display:none}#cheat{width:210px}}
+  .compact-only{display:none}
+  @media(max-width:900px){#side{display:none}#cheat{width:210px}.pop-sep.compact-only{display:block}.theme-opt.compact-only{display:flex}}
+  /* phones: the cheat sheet becomes a strip above your hand instead of covering the table */
+  #cheat.strip{position:static;width:100%;max-width:520px;max-height:30vh;overflow:auto;box-shadow:none;margin:0 0 4px}
+  /* long names or large text: seat labels never run into each other */
+  .seat .name,.seat .teamtag{max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #sp-1 .name,#sp-1 .teamtag,#sp-3 .name,#sp-3 .teamtag{max-width:42vw}
+  @media(max-width:599px){#table{min-height:300px}}
+  /* bottom sheets (Rules, Game log on phones) */
+  .sheet-scrim{position:fixed;inset:0;z-index:70;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+  .sheet{width:100%;max-width:640px;max-height:85%;display:flex;flex-direction:column;background:var(--panel);color:var(--txt);border:1px solid var(--panelbd);border-bottom:0;
+     border-radius:28px 28px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -8px 30px #0008;transition:transform .2s}
+  .sheet.dragging{transition:none}
+  .sheet-top{touch-action:none;cursor:grab}
+  .sheet-top::before{content:"";display:block;width:32px;height:4px;border-radius:2px;background:var(--dim);margin:12px auto 4px}
+  .sheet-hd{display:flex;align-items:center;justify-content:space-between;padding:0 6px 6px 20px}
+  .sheet-hd h2{font-size:18px;margin:0}
+  .sheet-x{flex:none;width:48px;height:48px;border:0;background:none;color:var(--dim);font-size:18px;border-radius:50%;cursor:pointer}
+  .sheet-x:focus-visible{outline:2px solid var(--gold)}
+  .sheet-body{overflow:auto;padding:0 20px 20px;font-size:14px;line-height:1.6}
+  .sheet-body .entry{font-size:14px}
+  .sheet-body .empty{color:var(--dim)}
+  @media (prefers-reduced-motion:reduce){.sheet{transition:none}}
   /* phones: compact 2-row topbar + on-screen popover anchored to the whole bar */
   @media(max-width:600px){
     #topbar{position:relative;gap:7px 9px;padding:7px 10px}
@@ -244,6 +273,9 @@
           <div class="pop-hd">View</div>
           <div class="pop-row"><span class="pi" aria-hidden="true">🕓</span>Last trick<button class="switch" id="lastTrickSw" role="switch" aria-checked="true" aria-label="Last-trick recap"></button></div>
           <div class="pop-row"><span class="pi" aria-hidden="true">🃏</span>Cheat sheet<button class="switch" id="cheatSw" role="switch" aria-checked="true" aria-label="Card cheat sheet"></button></div>
+          <div class="pop-sep compact-only"></div>
+          <button class="theme-opt compact-only" id="menuRules" role="menuitem"><span class="pi" aria-hidden="true">📖</span>Rules</button>
+          <button class="theme-opt compact-only" id="menuLog" role="menuitem"><span class="pi" aria-hidden="true">📜</span>Game log</button>
           <div class="pop-sep"></div>
           <div class="pop-hd">Theme</div>
           <button class="theme-opt" data-theme="a" role="menuitemradio" aria-checked="true"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#0b6b3a,#e8c766)"></span>Grand Casino<span class="chk" aria-hidden="true">✓</span></button>
@@ -278,7 +310,7 @@
   </div>
   <div id="side">
     <h1>Klaverjassen<small>Rotterdam rules · play with friends</small></h1>
-    <div id="log"></div>
+    <div id="log" class="logl"></div>
     <button id="rulesbtn"><span aria-hidden="true">📖</span> Rules &amp; obligations</button>
   </div>
 </div>
@@ -309,7 +341,14 @@ let myName=localStorage.getItem('kj_name')||'';
 let st=null;                       // latest game state
 let lastTrick=null;                // {cards:[{seat,card}], winner} snapshot for bottom-right recap
 let showLastTrick=localStorage.getItem('kj_lasttrick')!=='0';   // last-trick recap visible by default
-let showCheat=localStorage.getItem('kj_cheat')!=='0';          // cheat sheet visible by default
+const compactMQ=matchMedia('(max-width:599px)');
+// Cheat sheet preference: on by default, except on phones, where it now starts off (it still
+// appears while you choose trump). Older versions saved "on" for everyone on every launch, so
+// phones get the new default once.
+try{ if(compactMQ.matches && !localStorage.getItem('kj_cheat_v2')){ localStorage.setItem('kj_cheat','0'); } localStorage.setItem('kj_cheat_v2','1'); }catch(e){}
+function cheatPref(){ let v=null; try{ v=localStorage.getItem('kj_cheat'); }catch(e){} return v===null ? !compactMQ.matches : v!=='0'; }
+let showCheat=cheatPref();
+let cheatForced=false;             // true while the trump dialog forces the cheat sheet on
 let net=null;                      // active transport (solo / host / client)
 
 // winner seat of a completed 4-card trick (rank strength from CHEAT_* orders; index 0 = strongest)
@@ -460,6 +499,7 @@ function renderLastTrick(){
 }
 function renderHand(){
   const handEl=document.getElementById('hand'); handEl.innerHTML='';
+  handEl.style.setProperty('--n', Math.max(2,(st.hand||[]).length));
   const label=document.getElementById('handlabel');
   const legal=new Set(st.legal||[]);
   const myTurn = st.phase==='playing' && st.turn===st.mySeat && !st.resolving;
@@ -500,16 +540,20 @@ function obligation(){
   return 'Void of suit & trump — discard anything.';
 }
 function renderLog(){
-  const l=document.getElementById('log'); l.innerHTML='';
-  for(const e of (st.log||[])){ const d=document.createElement('div'); d.className='entry'+(e.cls?' '+e.cls:''); d.innerHTML=e.html; l.appendChild(d); }
-  l.scrollTop=l.scrollHeight;
+  for(const l of [document.getElementById('log'), document.getElementById('logSheet')]){
+    if(!l) continue;
+    l.innerHTML='';
+    for(const e of (st?st.log||[]:[])){ const d=document.createElement('div'); d.className='entry'+(e.cls?' '+e.cls:''); d.innerHTML=e.html; l.appendChild(d); }
+    if(!l.children.length && l.id==='logSheet') l.innerHTML='<p class="empty">Nothing yet. Roem, nat and deal results appear here.</p>';
+    l.scrollTop=l.scrollHeight;
+  }
 }
 
 /* ---------- modals: lobby / trump / deal / match ---------- */
 let openOverlays={};
 function handleModals(){
   // clear game modals not relevant
-  if(st.phase!=='choosing') closeModal('trump');
+  if(st.phase!=='choosing'){ closeModal('trump'); if(cheatForced){ cheatForced=false; setCheat(cheatPref(),false); } }
   if(st.phase!=='scored'&&st.phase!=='matchover') closeModal('deal');
   if(st.phase!=='matchover') statsRecorded=false;   // arm stats recording for the next match
 
@@ -533,7 +577,7 @@ function renderLobbyModal(){
     <h2>Table lobby</h2>
     <p>Share this code so friends can join (they tap <b>Join</b> and enter it). North &amp; South are partners; East &amp; West are partners.</p>
     <div class="codebig">${st.code}</div>
-    <button class="btn sec" id="copyLink"><span aria-hidden="true">📋</span> Copy table code</button>
+    <div class="sharerow"><button class="btn" id="shareCode">Share table code</button><button class="btn sec" id="copyLink">Copy</button></div>
     <div class="lobbyseats">${seatCards}</div>
     <div class="diffrow"><span class="difflbl">Bot difficulty</span><div class="diffbtns">${
       ['easy','normal','hard','family'].map(l=>`<button class="diffbtn ${st.botLevel===l?'on':''}" data-l="${l}" ${iAmHost?'':'disabled'}>${l[0].toUpperCase()+l.slice(1)}</button>`).join('')
@@ -543,16 +587,29 @@ function renderLobbyModal(){
   `;
   ov.querySelectorAll('.lseat').forEach(el=>el.onclick=()=>{ if(el.getAttribute('aria-disabled')==='true') return; const seat=+el.dataset.seat; if(seat!==st.mySeat) net.emit('claimSeat',{seat}); });
   ov.querySelectorAll('.diffbtn').forEach(b=>b.onclick=()=>{ if(iAmHost) net.emit('setDifficulty',{level:b.dataset.l}); });
+  ov.querySelector('#shareCode').onclick=()=>shareCode(st.code);
   ov.querySelector('#copyLink').onclick=()=>{ const code=st.code; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(()=>toast('Code '+code+' copied — share it!'),()=>toast('Share code: '+code)); } else toast('Share code: '+code); };
   const sb=ov.querySelector('#startBtn'); if(sb) sb.onclick=()=>net.emit('start');
 }
 function renderTrumpModal(){
   if(openOverlays['trump']) return;
-  setCheat(true,false);   // force visible while choosing — don't overwrite the saved preference
+  cheatForced=true; setCheat(true,false);   // visible while choosing; the saved preference comes back afterwards
   const ov=modal('trump',`<h2>Choose trump</h2>
-    <p>You sit left of the dealer, so you name trump — your team must then score <b>more than</b> the opponents, or go <b>nat</b>. Check the cheat sheet (bottom-left).</p>
+    <p>You sit left of the dealer, so you name trump — your team must then score <b>more than</b> the opponents, or go <b>nat</b>. The cheat sheet shows what each card is worth.</p>
     <div class="suitbtns">${SUITS.map(s=>`<button class="suitbtn ${SUIT_RED[s]?'red':'black'}" data-s="${s}" aria-label="${SUIT_NAME[s]}">${SUIT_SYM[s]}</button>`).join('')}</div>`);
   ov.querySelectorAll('.suitbtn').forEach(b=>b.onclick=()=>{ net.emit('chooseTrump',{suit:b.dataset.s}); closeModal('trump'); });
+}
+/* ---------- share the table code: Android share sheet (native), Web Share, or copy ---------- */
+const PAGES_URL='https://judoka0420.github.io/klaverjassen/';
+async function shareCode(code){
+  const text='Join my Klaverjassen table: '+code+'\n'+PAGES_URL+'?room='+code;
+  const C=window.Capacitor, P=C&&C.Plugins&&C.Plugins.ShareText;
+  try{
+    if(P){ await P.share({text, title:'Share table code'}); return; }
+    if(navigator.share){ await navigator.share({text}); return; }
+  }catch(e){ if(e&&e.name==='AbortError') return; }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast('Invite copied. Paste it in your chat.'),()=>toast('Share code: '+code)); }
+  else toast('Share code: '+code);
 }
 /* ---------- solo stats (persisted per browser; solo mode only) ---------- */
 const STATS_KEY='kj_stats';
@@ -638,7 +695,15 @@ cheatSw.onclick=e=>{ e.stopPropagation(); setCheat(cheatSw.getAttribute('aria-ch
 lastTrickSw.onclick=e=>{ e.stopPropagation(); setLastTrick(lastTrickSw.getAttribute('aria-checked')!=='true'); };
 [cheatSw,lastTrickSw].forEach(s=>s.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); s.click(); } }));
 lastTrickSw.setAttribute('aria-checked',showLastTrick);   // reflect persisted state
-setCheat(showCheat);                                      // reflect persisted state
+setCheat(showCheat,false);                                // reflect the saved preference
+/* phones: move the cheat sheet out of the table, into a strip above the hand */
+function placeCheat(){
+  const c=document.getElementById('cheat'), compact=compactMQ.matches;
+  const target=compact?document.getElementById('handbar'):document.getElementById('table');
+  if(c.parentElement!==target) target.insertBefore(c, compact?target.firstChild:document.getElementById('sp-0'));
+  c.classList.toggle('strip',compact);
+}
+placeCheat(); compactMQ.addEventListener('change',placeCheat);
 document.getElementById('cheatClose').onclick=()=>setCheat(false);
 document.querySelectorAll('.pop-row').forEach(r=>r.addEventListener('click',e=>{ const sw=r.querySelector('.switch'); if(sw&&e.target!==sw){ e.stopPropagation(); sw.click(); } }));
 /* ---------- theme picker (Grand Casino / Bruine Kroeg / Dark Mode) ---------- */
@@ -679,6 +744,7 @@ document.getElementById('leaveBtn').onclick=askLeave;
    Order: View menu, then the topmost closable dialog, then during a table "Leave this table?". */
 window.kjAtTable=()=>!!net;
 window.kjBack=function(){
+  if(sheetEl){ closeSheet(); return true; }
   if(viewPop.classList.contains('open')){ openView(false); return true; }
   if(openOverlays['leave']){ closeModal('leave'); return true; }
   if(openOverlays['rules']){ closeModal('rules'); return true; }
@@ -687,8 +753,7 @@ window.kjBack=function(){
 };
 
 /* rules modal */
-document.getElementById('rulesbtn').onclick=()=>{
-  const ov=modal('rules',`<div style="max-width:560px"><h2>Rotterdam Klaverjassen</h2><div id="ruleText">
+const RULES_HTML=`
     <h3>The Rotterdam obligations</h3>
     <b>1.</b> Follow the led suit if you can.<br><b>2.</b> If you can't, you <b>must trump</b>.<br>
     <b>3.</b> With a trump already down you <b>must overtrump</b> if able — <b>even over your own partner</b> (the signature Rotterdam rule).<br>
@@ -699,10 +764,36 @@ document.getElementById('rulesbtn').onclick=()=>{
     152 + 10 last trick = <b>162</b> per deal.
     <h3>Roem</h3>run3 20 · run4 50 · <b>stuk</b> (trump K+Q) 20 · run incl. trump K-Q 40/70. To the team winning the trick.
     <h3>Winning</h3>The declaring team must score <b>more than</b> the opponents (points + roem), else they go <b>nat</b> and the opponents take all 162 + all roem. All 8 tricks = <b>pit</b> (+100).
-    <h3>Match</h3>16 deals; highest total wins.
-    </div><br><button class="btn sec" id="closeRules">Close</button></div>`);
+    <h3>Match</h3>16 deals; highest total wins.`;
+document.getElementById('rulesbtn').onclick=()=>{
+  const ov=modal('rules',`<div style="max-width:560px"><h2>Rotterdam Klaverjassen</h2><div id="ruleText">${RULES_HTML}</div><br><button class="btn sec" id="closeRules">Close</button></div>`);
   ov.querySelector('#closeRules').onclick=()=>closeModal('rules');
 };
+
+/* ---------- bottom sheets (phones): Rules and Game log from the View menu ---------- */
+let sheetEl=null;
+function closeSheet(){ if(sheetEl){ sheetEl.remove(); sheetEl=null; viewBtn.focus(); } }
+function openSheet(title,bodyHtml,bodyId){
+  closeSheet(); openView(false);
+  const scrim=document.createElement('div'); scrim.className='sheet-scrim';
+  scrim.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${title}">
+    <div class="sheet-top"><div class="sheet-hd"><h2>${title}</h2><button class="sheet-x" aria-label="Close">✕</button></div></div>
+    <div class="sheet-body"${bodyId?` id="${bodyId}"`:''}>${bodyHtml}</div></div>`;
+  document.body.appendChild(scrim); sheetEl=scrim;
+  const sheet=scrim.querySelector('.sheet'), top=scrim.querySelector('.sheet-top');
+  scrim.onclick=e=>{ if(e.target===scrim) closeSheet(); };
+  scrim.querySelector('.sheet-x').onclick=closeSheet;
+  // swipe down on the handle or header to close
+  let y0=null, dy=0;
+  top.addEventListener('pointerdown',e=>{ if(e.target.closest('.sheet-x')) return; y0=e.clientY; dy=0; sheet.classList.add('dragging'); top.setPointerCapture(e.pointerId); });
+  top.addEventListener('pointermove',e=>{ if(y0===null) return; dy=Math.max(0,e.clientY-y0); sheet.style.transform=`translateY(${dy}px)`; });
+  const end=()=>{ if(y0===null) return; y0=null; sheet.classList.remove('dragging'); if(dy>80) closeSheet(); else sheet.style.transform=''; };
+  top.addEventListener('pointerup',end); top.addEventListener('pointercancel',end);
+  scrim.querySelector('.sheet-x').focus();
+  return scrim;
+}
+document.getElementById('menuRules').onclick=e=>{ e.stopPropagation(); openSheet('Rotterdam rules',RULES_HTML); };
+document.getElementById('menuLog').onclick=e=>{ e.stopPropagation(); openSheet('Game log','','logSheet'); renderLog(); };
 
 /* ---------- modal + toast utilities ---------- */
 function modal(key,inner,persistent){
