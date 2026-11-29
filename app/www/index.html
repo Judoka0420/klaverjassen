@@ -71,6 +71,8 @@
   .theme-opt[aria-checked="true"] .chk{opacity:1}
   .theme-opt:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
   #trumpBadge{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:15px}
+  /* no table (welcome screen, after leaving): only the View menu stays in the top bar, and the hand area goes */
+  body.notable #roomPill,body.notable #topbar .score,body.notable #dealPill,body.notable #leaveBtn,body.notable #trumpBadge,body.notable #handbar{display:none!important}
   #trumpSym{font-size:26px;line-height:1}
   #table{flex:1;position:relative;background:radial-gradient(ellipse at center,var(--felt) 0%,var(--felt2) 70%,var(--felt3) 100%);overflow:hidden;min-height:460px}
   .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;transition:filter .2s}
@@ -382,7 +384,7 @@ function bindNet(n){
     st=s; if(s&&s.token){ seatToken=s.token; localStorage.setItem('kj_token',seatToken); } render();
   });
   n.on('error',({msg})=>toast(msg,true));
-  n.on('ready',()=>{ teardownNet(); st=null; showWelcome(); });
+  n.on('ready',()=>{ teardownNet(); st=null; render(); showWelcome(); });
 }
 function teardownNet(){ if(net){ try{net.close&&net.close();}catch(e){} net=null; } }
 
@@ -424,8 +426,30 @@ document.addEventListener('DOMContentLoaded',showWelcome);
 /* ---------- rendering ---------- */
 function seatPos(seat){ const my=(st.mySeat<0?0:st.mySeat); return (seat-my+4)%4; }
 
+/* back to an empty table: nothing from the last game stays on screen */
+function clearTable(){
+  document.body.classList.add('notable');
+  for(let pos=0;pos<4;pos++){ const e=document.getElementById('sp-'+pos); e.innerHTML=''; e.className='seat'; }
+  document.getElementById('trick').innerHTML='';
+  document.getElementById('slots').style.display='none';
+  lastTrick=null; renderLastTrick();
+  document.getElementById('hand').innerHTML='';
+  document.getElementById('handlabel').textContent='';
+  document.getElementById('roomPill').textContent='—';
+  document.getElementById('scoreWe').textContent='0';
+  document.getElementById('scoreThey').textContent='0';
+  document.getElementById('dealPill').style.display='none';
+  document.getElementById('trumpSym').textContent='–';
+  renderLog();
+  ['trump','deal','lobby','rules','leave'].forEach(closeModal);
+  closeSheet();
+  if(cheatForced){ cheatForced=false; setCheat(cheatPref(),false); }
+  renderCheat();
+}
+
 function render(){
-  if(!st){ return; }
+  if(!st){ clearTable(); return; }
+  document.body.classList.remove('notable');
   document.getElementById('roomPill').textContent='Table '+st.code;
   const myTeam=(st.mySeat<0?0:st.mySeat)%2;
   document.getElementById('weLbl').innerHTML='We <span class="tm">('+TEAM_LBL[myTeam]+')</span>';
@@ -812,6 +836,7 @@ function toast(msg,err){ const t=document.getElementById('toast'); t.textContent
 function escapeHtml(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 renderCheat();
+if(!st) clearTable();   // first launch: welcome screen without game furniture
 </script>
 <script src="update.js"></script>
 </body>
