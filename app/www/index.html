@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Klaverjassen — Rotterdam Rules</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
@@ -12,7 +12,7 @@
   :root{   /* Theme A · Grand Casino (default) */
     --felt:#0b6b3a;--felt2:#0a5730;--felt3:#063d22;--gold:#e8c766;--card:#fbfbf5;--red:#c62828;--black:#1c1c1c;
     --panel:#0e2a1d;--panelbd:#1c4a34;--txt:#eaf3ec;--dim:#9ab6a6;--we:#5db3ff;--they:#ff9d6b;
-    --body:#06301c;--btn:#0a3d27;--btnhov:#0e4c31;--goldink:#241f08;
+    --body:#06301c;--btn:#0a3d27;--btnhov:#0e4c31;--goldink:#241f08;--tileink:#5a5a55;
     --pop:#07281bf5;--pophov:#0e4c3155;--ltbg:#04180e;--logbg:#0a3d2755;--backbd:#ffffff55;
     --roembg:#3a300f88;--dealbg:#0a2c4655;--natbg:#4a1414aa;
     --cardbk:repeating-linear-gradient(45deg,#123f8a,#123f8a 5px,#1b53b0 5px,#1b53b0 10px);
@@ -20,7 +20,7 @@
   :root[data-theme="b"]{   /* Bruine Kroeg */
     --felt:#6b4a2b;--felt2:#5a3d24;--felt3:#3f2b18;--gold:#c99a3c;--card:#f3e9d2;--red:#a3241d;--black:#2a1e14;
     --panel:#2b2018;--panelbd:#4a3720;--txt:#f4e8cf;--dim:#bb9d78;--we:#7fb0e0;--they:#e0a06b;
-    --body:#3a2817;--btn:#4a3720;--btnhov:#5c4527;--goldink:#26200c;
+    --body:#3a2817;--btn:#4a3720;--btnhov:#5c4527;--goldink:#26200c;--tileink:#6a5640;
     --pop:#2b2018f7;--pophov:#5c452766;--ltbg:#241a12;--logbg:#4a372055;--backbd:#c99a3c66;
     --roembg:#4a3a1288;--dealbg:#26384e66;--natbg:#4a201aaa;
     --cardbk:repeating-linear-gradient(45deg,#7a2620,#7a2620 5px,#8f2d24 5px,#8f2d24 10px);
@@ -29,9 +29,9 @@
     repeating-linear-gradient(91deg,#5a3d24 0,#5a3d24 5px,#573a22 5px,#573a22 11px),
     linear-gradient(180deg,#6b4a2b,#4a3018)}
   :root[data-theme="c"]{   /* Dark Mode */
-    --felt:#1a1c22;--felt2:#141519;--felt3:#0f0e0c;--gold:#e7c877;--card:#1d2431;--red:#ff6b6b;--black:#e6edf3;
+    --felt:#1a1c22;--felt2:#141519;--felt3:#0f0e0c;--gold:#e7c877;--card:#e6e9ef;--red:#c62828;--black:#1c1c1c;
     --panel:#12161c;--panelbd:#29323f;--txt:#e6edf3;--dim:#8b949e;--we:#6cb2ff;--they:#ffab7a;
-    --body:#0e0f12;--btn:#1b212b;--btnhov:#242c38;--goldink:#26200c;
+    --body:#0e0f12;--btn:#1b212b;--btnhov:#242c38;--goldink:#26200c;--tileink:#4f5560;
     --pop:#161b22f7;--pophov:#242c3866;--ltbg:#12161c;--logbg:#1b212b66;--backbd:#e7c87766;
     --roembg:#3a320f88;--dealbg:#16324e66;--natbg:#4a1a1aaa;
     --cardbk:repeating-linear-gradient(45deg,#26221a,#26221a 5px,#332c1f 5px,#332c1f 10px);
@@ -46,13 +46,15 @@
   .pill{padding:3px 10px;border-radius:999px;font-size:13px;background:var(--btn);border:1px solid var(--panelbd)}
   .we{color:var(--we)} .they{color:var(--they)}
   #roomPill{font-weight:800;letter-spacing:2px}
-  .tbtn{background:var(--btn);color:var(--txt);border:1px solid var(--panelbd);border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .tbtn{position:relative;min-height:40px;background:var(--btn);color:var(--txt);border:1px solid var(--panelbd);border-radius:8px;padding:0 14px;font-size:12.5px;font-weight:600;cursor:pointer}
   .tbtn:hover{background:var(--btnhov)}.tbtn.on{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
+  /* 48 dp touch target around a 40 px visual: the hit area extends 4 px above and below */
+  .tbtn::before,.diffbtn::before{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
   .gearwrap{position:relative}
   .pop{position:absolute;top:calc(100% + 7px);right:0;left:auto;z-index:60;width:186px;max-width:calc(100vw - 16px);background:var(--pop);border:1px solid var(--panelbd);border-radius:12px;box-shadow:0 14px 30px #0009;padding:8px;display:none}
   .pop.open{display:block}
-  .pop-hd{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;padding:4px 6px 8px}
-  .pop-row{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:8px;color:var(--txt);font-size:12.5px;font-weight:600}
+  .pop-hd{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;padding:4px 6px 8px}
+  .pop-row{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;cursor:pointer;border-radius:8px;color:var(--txt);font-size:12.5px;font-weight:600}
   .pop-row:hover{background:var(--pophov)}
   .pop-row .pi{width:16px;text-align:center;opacity:.85}
   .switch{margin-left:auto;position:relative;width:38px;height:21px;flex:none;padding:0;background:var(--btn);border:1px solid var(--panelbd);border-radius:999px;cursor:pointer;transition:background .18s,border-color .18s}
@@ -61,7 +63,7 @@
   .switch[aria-checked="true"]::after{transform:translate(17px,-50%);background:var(--goldink)}
   .switch:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .pop-sep{height:1px;background:var(--panelbd);margin:6px 4px}
-  .theme-opt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 6px;border:0;background:none;color:var(--txt);font:600 12.5px/1 inherit;border-radius:8px;cursor:pointer;font-family:inherit}
+  .theme-opt{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;text-align:left;padding:0 6px;border:0;background:none;color:var(--txt);font-family:inherit;font-size:13px;font-weight:600;line-height:1.2;border-radius:8px;cursor:pointer}
   .theme-opt:hover{background:var(--pophov)}
   .theme-opt .sw{width:16px;height:16px;border-radius:5px;flex:none;border:1px solid #0004;box-shadow:inset 0 0 0 1px #ffffff22}
   .theme-opt .chk{margin-left:auto;color:var(--gold);opacity:0;font-weight:800}
@@ -75,12 +77,13 @@
   .seat .name{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#0009;border:1px solid #ffffff22;white-space:nowrap}
   .seat.turn .name{background:var(--gold);color:#222;box-shadow:0 0 14px var(--gold)}
   .seat.dealer .name::after{content:" (D)";color:var(--gold)}
-  .seat.off .name{opacity:.5;font-style:italic}
+  .seat.off .name{color:var(--dim);font-style:italic}
   #sp-2{top:10px;left:50%;transform:translateX(-50%)}
   #sp-1{left:14px;top:50%;transform:translateY(-50%)}
   #sp-3{right:14px;top:50%;transform:translateY(-50%)}
   #sp-0{bottom:8px;left:50%;transform:translateX(-50%)}
-  .teamtag{font-size:10px;letter-spacing:.5px;opacity:.8}
+  .teamtag{font-size:12px;letter-spacing:.3px;padding:1px 8px;border-radius:999px;background:#000a}
+  #trumpBadge .teamtag{background:none;padding:0;font-size:11px;letter-spacing:.08em}
   .backrow{display:flex}.backrow.vert{flex-direction:column}
   .cardback{width:34px;height:48px;border-radius:5px;background:var(--cardbk);border:1px solid var(--backbd);margin-left:-20px;box-shadow:0 1px 3px #0006}
   .backrow.vert .cardback{margin-left:0;margin-top:-34px}
@@ -98,7 +101,7 @@
   #lasttrick{position:absolute;right:12px;bottom:12px;width:124px;height:108px;z-index:35;
      background:var(--ltbg);border:1px solid var(--panelbd);border-radius:10px;box-shadow:0 4px 14px #0006}
   #lasttrick.empty{display:none}
-  #lasttrick .ltlbl{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.5px;
+  #lasttrick .ltlbl{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.06em;
      color:var(--dim);background:var(--ltbg);padding:0 6px;white-space:nowrap;text-transform:uppercase}
   .ltcard{position:absolute;width:30px;height:42px;border-radius:4px;background:var(--card);color:var(--black);
      border:1px solid #0003;box-shadow:0 1px 3px #0005;display:flex;align-items:center;justify-content:center;
@@ -109,7 +112,12 @@
   .lt-2{left:50%;top:11px;transform:translateX(-50%)}
   .lt-1{left:3px;top:calc(50% + 3px);transform:translateY(-50%)}
   .lt-3{right:3px;top:calc(50% + 3px);transform:translateY(-50%)}
-  .card{width:58px;height:82px;border-radius:7px;background:var(--card);color:var(--black);border:1px solid #0003;box-shadow:0 2px 5px #0005;position:relative;user-select:none;display:flex;align-items:center;justify-content:center;font-weight:800}
+  button.card,button.lseat{appearance:none;font:inherit;text-align:inherit;padding:0}
+  button.card{font-weight:800;padding:0}
+  button.lseat{width:100%;color:var(--txt);padding:12px;text-align:left}
+  button.card:focus-visible,button.lseat:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .card{overflow:hidden;width:58px;height:82px;border-radius:7px;background:var(--card);color:var(--black);border:1px solid #0003;box-shadow:0 2px 5px #0005;position:relative;user-select:none;display:flex;align-items:center;justify-content:center;font-weight:800}
   .card .rk{position:absolute;top:3px;left:5px;font-size:15px;line-height:1}
   .card .rk.b{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
   .card .big{font-size:30px}.card.red{color:var(--red)}
@@ -123,26 +131,26 @@
   #handlabel{font-size:12px;color:var(--dim);min-height:16px;text-align:center}
   #side{width:290px;background:var(--panel);border-left:1px solid var(--panelbd);display:flex;flex-direction:column}
   #side h1{font-size:16px;margin:0;padding:12px 14px;border-bottom:1px solid var(--panelbd)}
-  #side h1 small{display:block;font-size:11px;color:var(--dim);font-weight:400}
+  #side h1 small{display:block;font-size:12px;color:var(--dim);font-weight:400}
   #log{flex:1;overflow:auto;padding:10px 12px;font-size:12.5px;line-height:1.5}
   #log .entry{padding:5px 8px;border-radius:6px;margin-bottom:5px;background:var(--logbg);border-left:3px solid var(--panelbd)}
   #log .entry.roem{border-left-color:var(--gold);background:var(--roembg)}
   #log .entry.deal{border-left-color:var(--we);background:var(--dealbg)}
   #log .entry.nat{border-left-color:var(--red);background:var(--natbg)}
   #log .entry b{color:var(--gold)}
-  #rulesbtn{margin:0;border:0;border-top:1px solid var(--panelbd);background:var(--btn);color:var(--txt);padding:9px;cursor:pointer;font-size:12px}#rulesbtn:hover{background:var(--btnhov)}
+  #rulesbtn{margin:0;border:0;border-top:1px solid var(--panelbd);background:var(--btn);color:var(--txt);min-height:48px;padding:0 9px;cursor:pointer;font-size:13px}#rulesbtn:hover{background:var(--btnhov)}
   #toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--goldink);font-weight:800;padding:8px 18px;border-radius:999px;box-shadow:0 4px 16px #0008;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:40;font-size:14px}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}
   #toast.err{background:#d24b4b;color:#fff}
-  .overlay{position:absolute;inset:0;background:#02150cd0;backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .overlay{position:absolute;inset:0;overflow:auto;background:#02150cd0;backdrop-filter:blur(2px);display:flex;align-items:safe center;justify-content:center;z-index:50;padding:16px}
   .modal{background:var(--panel);border:1px solid var(--panelbd);border-radius:14px;padding:22px 26px;max-width:460px;width:100%;box-shadow:0 12px 40px #000a;text-align:center}
   .modal h2{margin:0 0 6px;font-size:20px}.modal p{margin:4px 0 16px;color:var(--dim);font-size:13.5px;line-height:1.5}
   .field{display:flex;flex-direction:column;gap:5px;text-align:left;margin:10px 0}
   .field label{font-size:12px;color:var(--dim);font-weight:600}
-  .field input{background:var(--pop);border:1px solid var(--panelbd);border-radius:8px;color:var(--txt);padding:10px 12px;font-size:15px}
+  .field input{min-height:48px;background:var(--pop);border:1px solid var(--panelbd);border-radius:8px;color:var(--txt);padding:10px 12px;font-size:15px}
   .field input:focus{outline:none;border-color:var(--gold)}
   .row2{display:flex;gap:10px}.row2 input{flex:1;text-transform:uppercase;letter-spacing:2px;font-weight:700}
-  .btn{background:var(--gold);color:var(--goldink);border:0;border-radius:8px;padding:11px 22px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px #0006}
+  .btn{min-height:48px;background:var(--gold);color:var(--goldink);border:0;border-radius:8px;padding:11px 22px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px #0006}
   .btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.45;cursor:not-allowed}
   .btn.sec{background:var(--btn);color:var(--txt);border:1px solid var(--panelbd);font-weight:600}
   .btn.wide{width:100%;margin-top:6px}
@@ -160,27 +168,29 @@
   .lseat:hover{border-color:var(--gold)}
   .lseat.mine{border-color:var(--gold);background:#3a300f55}
   .lseat.taken{cursor:default;opacity:.9}
-  .lseat .pos{font-size:11px;color:var(--dim)}.lseat .who{font-weight:700;font-size:14px;margin-top:3px}
+  .lseat .pos{font-size:12px;color:var(--dim)}.lseat .who{font-weight:700;font-size:14px;margin-top:3px}
   .lseat.t0 .pos{color:var(--we)}.lseat.t1 .pos{color:var(--they)}
   .codebig{font-size:34px;font-weight:900;letter-spacing:8px;color:var(--gold);margin:2px 0}
-  .diffrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px}
+  .diffrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin:10px 0 4px}
   .difflbl{font-size:12px;color:var(--dim);font-weight:600}
-  .diffbtns{display:flex;gap:6px}
-  .diffbtn{background:var(--btn);color:var(--txt);border:1px solid var(--panelbd);border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  .diffbtns{display:flex;flex-wrap:wrap;gap:6px}
+  .diffbtn{position:relative;min-height:40px;background:var(--btn);color:var(--txt);border:1px solid var(--panelbd);border-radius:7px;padding:0 12px;font-size:12.5px;font-weight:700;cursor:pointer}
   .diffbtn:hover:not(:disabled){background:var(--btnhov)}
   .diffbtn.on{background:var(--gold);color:var(--goldink);border-color:var(--gold)}
   .diffbtn:disabled{cursor:default;opacity:.85}
   #cheat{position:absolute;left:10px;bottom:10px;z-index:35;width:250px;background:var(--pop);border:1px solid var(--panelbd);border-radius:10px;padding:9px 11px 10px;box-shadow:0 6px 20px #0007;font-size:12px}
   #cheat.hidden{display:none}
   .cheat-hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12.5px;color:var(--gold);margin-bottom:7px}
-  .cheat-hd .x{cursor:pointer;color:var(--dim);font-weight:700}.cheat-hd .x:hover{color:#fff}
+  .cheat-hd .x{flex:none;position:relative;width:32px;height:32px;margin:-8px -8px -8px 0;padding:0;border:0;background:none;border-radius:50%;font-size:14px;cursor:pointer;color:var(--dim);font-weight:700}
+  .cheat-hd .x::before{content:"";position:absolute;inset:-8px}
+  .cheat-hd .x:hover{color:var(--txt)}.cheat-hd .x:focus-visible{outline:2px solid var(--gold)}
   .cheat-row{display:flex;align-items:center;gap:6px;margin:4px 0}
-  .cheat-row .lbl{width:44px;font-size:11px;font-weight:700;color:var(--dim);flex:none}.cheat-row .lbl.tr{color:var(--gold)}
+  .cheat-row .lbl{width:50px;font-size:12px;font-weight:700;color:var(--dim);flex:none}.cheat-row .lbl.tr{color:var(--gold)}
   .tiles{display:flex;gap:3px;flex:1}
   .tile{flex:1;background:var(--card);color:var(--black);border-radius:4px;text-align:center;padding:2px 0 3px;line-height:1.05;box-shadow:0 1px 2px #0005}
-  .tile.red{color:var(--red)}.tile .r{font-size:12px;font-weight:800;display:block}.tile .v{font-size:9.5px;font-weight:700;opacity:.7;display:block}.tile.zero .v{opacity:.4}
-  .cheat-arrow{font-size:9px;color:var(--dim);margin:2px 0 0 48px}
-  .cheat-roem{margin-top:8px;padding-top:7px;border-top:1px solid var(--panelbd);font-size:10.5px;line-height:1.5;color:var(--dim)}.cheat-roem b{color:var(--txt)}
+  .tile.red{color:var(--red)}.tile .r{font-size:12px;font-weight:800;display:block}.tile .v{font-size:12px;font-weight:700;color:var(--tileink);display:block}.tile.zero .v{font-weight:400}
+  .cheat-arrow{font-size:12px;color:var(--dim);margin:4px 0 0}
+  .cheat-roem{margin-top:8px;padding-top:7px;border-top:1px solid var(--panelbd);font-size:12px;line-height:1.5;color:var(--dim)}.cheat-roem b{color:var(--txt)}
   #ruleText{text-align:left;font-size:13px;line-height:1.6;max-height:66vh;overflow:auto}
   #ruleText h3{color:var(--gold);margin:12px 0 4px;font-size:14px}
   table.vt{border-collapse:collapse;font-size:12px;margin:4px 0}table.vt td{border:1px solid var(--panelbd);padding:2px 7px;text-align:center}
@@ -229,23 +239,23 @@
       <div class="score"><span id="theyLbl" class="they">They</span><span class="pill they" id="scoreThey">0</span></div>
       <span class="pill" id="dealPill" style="display:none">Deal <b id="dealNo">1</b>/16</span>
       <div class="gearwrap">
-        <button id="viewBtn" class="tbtn" aria-expanded="false" aria-haspopup="true">⚙ View</button>
+        <button id="viewBtn" class="tbtn" aria-expanded="false" aria-haspopup="true"><span aria-hidden="true">⚙</span> View</button>
         <div id="viewPop" class="pop" role="menu">
           <div class="pop-hd">View</div>
-          <div class="pop-row"><span class="pi">🕓</span>Last trick<button class="switch" id="lastTrickSw" role="switch" aria-checked="true" aria-label="Last-trick recap"></button></div>
-          <div class="pop-row"><span class="pi">🃏</span>Cheat sheet<button class="switch" id="cheatSw" role="switch" aria-checked="true" aria-label="Card cheat sheet"></button></div>
+          <div class="pop-row"><span class="pi" aria-hidden="true">🕓</span>Last trick<button class="switch" id="lastTrickSw" role="switch" aria-checked="true" aria-label="Last-trick recap"></button></div>
+          <div class="pop-row"><span class="pi" aria-hidden="true">🃏</span>Cheat sheet<button class="switch" id="cheatSw" role="switch" aria-checked="true" aria-label="Card cheat sheet"></button></div>
           <div class="pop-sep"></div>
           <div class="pop-hd">Theme</div>
-          <button class="theme-opt" data-theme="a" role="menuitemradio" aria-checked="true"><span class="sw" style="background:linear-gradient(135deg,#0b6b3a,#e8c766)"></span>Grand Casino<span class="chk">✓</span></button>
-          <button class="theme-opt" data-theme="b" role="menuitemradio" aria-checked="false"><span class="sw" style="background:linear-gradient(135deg,#6b4a2b,#f3e9d2)"></span>Bruine Kroeg<span class="chk">✓</span></button>
-          <button class="theme-opt" data-theme="c" role="menuitemradio" aria-checked="false"><span class="sw" style="background:linear-gradient(135deg,#12161c,#e7c877)"></span>Dark Mode<span class="chk">✓</span></button>
+          <button class="theme-opt" data-theme="a" role="menuitemradio" aria-checked="true"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#0b6b3a,#e8c766)"></span>Grand Casino<span class="chk" aria-hidden="true">✓</span></button>
+          <button class="theme-opt" data-theme="b" role="menuitemradio" aria-checked="false"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#6b4a2b,#f3e9d2)"></span>Bruine Kroeg<span class="chk" aria-hidden="true">✓</span></button>
+          <button class="theme-opt" data-theme="c" role="menuitemradio" aria-checked="false"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#12161c,#e7c877)"></span>Dark Mode<span class="chk" aria-hidden="true">✓</span></button>
         </div>
       </div>
       <button id="leaveBtn" class="tbtn">Leave</button>
       <div id="trumpBadge"><span class="teamtag">TRUMP</span><span id="trumpSym">–</span></div>
     </div>
     <div id="table">
-      <div id="toast"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
       <div class="seat" id="sp-2"></div>
       <div class="seat" id="sp-1"></div>
       <div class="seat" id="sp-3"></div>
@@ -253,7 +263,7 @@
       <div id="trick"></div>
       <div id="lasttrick" class="empty"></div>
       <div id="cheat">
-        <div class="cheat-hd">Card cheat sheet<span class="x" id="cheatClose">✕</span></div>
+        <div class="cheat-hd">Card cheat sheet<button class="x" id="cheatClose" aria-label="Close cheat sheet">✕</button></div>
         <div class="cheat-row"><span class="lbl tr" id="cheatTrumpLbl">Trump</span><div class="tiles" id="cheatTrump"></div></div>
         <div class="cheat-row"><span class="lbl">Plain</span><div class="tiles" id="cheatPlain"></div></div>
         <div class="cheat-arrow">◀ strongest · weakest ▶ &nbsp;·&nbsp; small numbers = card points</div>
@@ -262,14 +272,14 @@
       <div class="seat" id="sp-0"></div>
     </div>
     <div id="handbar">
-      <div id="handlabel"></div>
+      <div id="handlabel" role="status" aria-live="polite"></div>
       <div id="hand"></div>
     </div>
   </div>
   <div id="side">
     <h1>Klaverjassen<small>Rotterdam rules · play with friends</small></h1>
     <div id="log"></div>
-    <button id="rulesbtn">📖 Rules &amp; obligations</button>
+    <button id="rulesbtn"><span aria-hidden="true">📖</span> Rules &amp; obligations</button>
   </div>
 </div>
 
@@ -281,6 +291,9 @@
 const SUIT_SYM={clubs:'♣',diamonds:'♦',hearts:'♥',spades:'♠'};
 const SUIT_RED={clubs:false,spades:false,diamonds:true,hearts:true};
 const SUITS=['clubs','diamonds','hearts','spades'];
+const SUIT_NAME={clubs:'Clubs',diamonds:'Diamonds',hearts:'Hearts',spades:'Spades'};
+const RANK_NAME={J:'Jack',Q:'Queen',K:'King',A:'Ace'};
+function cardName(c){ return (RANK_NAME[c.rank]||c.rank)+' of '+SUIT_NAME[c.suit].toLowerCase(); }
 const TRUMP_VAL={J:20,9:14,A:11,'10':10,K:4,Q:3,8:0,7:0};
 const PLAIN_VAL={A:11,'10':10,K:4,Q:3,J:2,9:0,8:0,7:0};
 const CHEAT_TRUMP=['J','9','A','10','K','Q','8','7'];
@@ -345,11 +358,11 @@ function showWelcome(){
     <div class="diffrow"><span class="difflbl">Bot difficulty</span><div class="diffbtns" id="wDiff">${
       ['easy','normal','hard','family'].map(l=>`<button class="diffbtn ${myDiff===l?'on':''}" data-l="${l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')
     }</div></div>
-    <button class="btn wide" id="soloBtn">🤖 Play solo — offline</button>
-    <button class="btn wide" id="hostBtn">🌐 Host a game with friends</button>
+    <button class="btn wide" id="soloBtn"><span aria-hidden="true">🤖</span> Play solo — offline</button>
+    <button class="btn wide" id="hostBtn"><span aria-hidden="true">🌐</span> Host a game with friends</button>
     <div class="sep">or join a friend's game</div>
-    <div class="row2"><input id="jc" maxlength="4" placeholder="CODE" value="${preCode}"><button class="btn sec" id="joinBtn">Join</button></div>
-    <p style="font-size:11px;opacity:.6;margin-top:12px">Hosting & joining connect your phones directly (peer-to-peer). Everyone needs internet, but no server is required — keep the app open while you host.</p>
+    <div class="row2"><input id="jc" maxlength="4" placeholder="CODE" aria-label="Table code" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${preCode}"><button class="btn sec" id="joinBtn">Join</button></div>
+    <p style="font-size:12px;margin-top:12px">Hosting & joining connect your phones directly (peer-to-peer). Everyone needs internet, but no server is required — keep the app open while you host.</p>
   `);
   const nm=ov.querySelector('#nm');
   const saveName=()=>{ myName=nm.value.trim()||'Player'; localStorage.setItem('kj_name',myName); };
@@ -407,18 +420,20 @@ function renderSeats(){
       const vert=(pos===1||pos===3)?' vert':'';
       inner+=`<div class="backrow${vert}">${backs}</div>`;
     }
-    const nm=`<div class="name">${escapeHtml(s.name)}${meTag}${s.isBot?' 🤖':''}</div>`;
+    const nm=`<div class="name">${escapeHtml(s.name)}${meTag}${s.isBot?' <span aria-hidden="true">🤖</span>':''}</div>`;
     const tag=`<div class="teamtag ${teamName}">${TEAM_LBL[s.team]}${s.present&&!s.connected&&!s.isBot?' · away':''}</div>`;
     inner = (pos===2)? nm+tag+inner : (pos===0? nm+tag : inner+nm+tag);
     el.innerHTML=inner;
   }
 }
 
-function cardEl(card,cls){
-  const el=document.createElement('div');
+function cardEl(card,cls,tag){
+  const el=document.createElement(tag||'div');
+  if(!tag){ el.setAttribute('role','img'); }
+  el.setAttribute('aria-label',cardName(card));
   el.className='card '+(SUIT_RED[card.suit]?'red':'')+(cls?' '+cls:'');
   const sym=SUIT_SYM[card.suit];
-  el.innerHTML=`<span class="rk">${card.rank}${sym}</span><span class="big">${sym}</span><span class="rk b">${card.rank}${sym}</span>`;
+  el.innerHTML=`<span class="rk" aria-hidden="true">${card.rank}${sym}</span><span class="big" aria-hidden="true">${sym}</span><span class="rk b" aria-hidden="true">${card.rank}${sym}</span>`;
   return el;
 }
 function renderTrick(){
@@ -450,11 +465,13 @@ function renderHand(){
   const myTurn = st.phase==='playing' && st.turn===st.mySeat && !st.resolving;
   for(const card of (st.hand||[])){
     const isLegal=legal.has(card.id);
-    const el=cardEl(card, myTurn?(isLegal?'legal':'illegal'):'');
+    const el=cardEl(card, myTurn?(isLegal?'legal':'illegal'):'', 'button');
     if(myTurn&&isLegal) el.onclick=()=>net.emit('play',{cardId:card.id});
+    else el.setAttribute('aria-disabled','true');
     handEl.appendChild(el);
   }
-  label.textContent=statusLine();
+  const line=statusLine();
+  if(label.textContent!==line) label.textContent=line;   // only changes are announced
 }
 function statusLine(){
   if(!st) return '';
@@ -507,24 +524,24 @@ function renderLobbyModal(){
     const s=st.seats.find(x=>x.seat===seat);
     const mine=seat===st.mySeat;
     const taken=s.present;
-    const who = taken? escapeHtml(s.name)+(s.isHost?' 👑':'')+(mine?' (you)':'') : 'Open — click to sit';
-    return `<div class="lseat t${seat%2} ${mine?'mine':''} ${taken?'taken':''}" data-seat="${seat}">
+    const who = taken? escapeHtml(s.name)+(s.isHost?' <span aria-hidden="true">👑</span><span class="sr"> (host)</span>':'')+(mine?' (you)':'') : 'Open — tap to sit';
+    return `<button class="lseat t${seat%2} ${mine?'mine':''} ${taken?'taken':''}" data-seat="${seat}" ${taken&&!mine?'aria-disabled="true"':''}>
       <div class="pos">${['South','West','North','East'][seat]} · ${TEAM_LBL[seat%2]}</div>
-      <div class="who">${who}</div></div>`;
+      <div class="who">${who}</div></button>`;
   }).join('');
   ov.querySelector('.modal').innerHTML=`
     <h2>Table lobby</h2>
     <p>Share this code so friends can join (they tap <b>Join</b> and enter it). North &amp; South are partners; East &amp; West are partners.</p>
     <div class="codebig">${st.code}</div>
-    <button class="btn sec" id="copyLink">📋 Copy table code</button>
+    <button class="btn sec" id="copyLink"><span aria-hidden="true">📋</span> Copy table code</button>
     <div class="lobbyseats">${seatCards}</div>
     <div class="diffrow"><span class="difflbl">Bot difficulty</span><div class="diffbtns">${
       ['easy','normal','hard','family'].map(l=>`<button class="diffbtn ${st.botLevel===l?'on':''}" data-l="${l}" ${iAmHost?'':'disabled'}>${l[0].toUpperCase()+l.slice(1)}</button>`).join('')
     }</div></div>
     <p style="margin:6px 0 12px">${iAmHost?'Empty seats become bots when you start.':'Waiting for the host to start…'}</p>
-    ${iAmHost?'<button class="btn wide" id="startBtn">Start match ▶</button>':''}
+    ${iAmHost?'<button class="btn wide" id="startBtn">Start match <span aria-hidden="true">▶</span></button>':''}
   `;
-  ov.querySelectorAll('.lseat').forEach(el=>el.onclick=()=>{ const seat=+el.dataset.seat; if(seat!==st.mySeat) net.emit('claimSeat',{seat}); });
+  ov.querySelectorAll('.lseat').forEach(el=>el.onclick=()=>{ if(el.getAttribute('aria-disabled')==='true') return; const seat=+el.dataset.seat; if(seat!==st.mySeat) net.emit('claimSeat',{seat}); });
   ov.querySelectorAll('.diffbtn').forEach(b=>b.onclick=()=>{ if(iAmHost) net.emit('setDifficulty',{level:b.dataset.l}); });
   ov.querySelector('#copyLink').onclick=()=>{ const code=st.code; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(()=>toast('Code '+code+' copied — share it!'),()=>toast('Share code: '+code)); } else toast('Share code: '+code); };
   const sb=ov.querySelector('#startBtn'); if(sb) sb.onclick=()=>net.emit('start');
@@ -534,7 +551,7 @@ function renderTrumpModal(){
   setCheat(true,false);   // force visible while choosing — don't overwrite the saved preference
   const ov=modal('trump',`<h2>Choose trump</h2>
     <p>You sit left of the dealer, so you name trump — your team must then score <b>more than</b> the opponents, or go <b>nat</b>. Check the cheat sheet (bottom-left).</p>
-    <div class="suitbtns">${SUITS.map(s=>`<button class="suitbtn ${SUIT_RED[s]?'red':'black'}" data-s="${s}">${SUIT_SYM[s]}</button>`).join('')}</div>`);
+    <div class="suitbtns">${SUITS.map(s=>`<button class="suitbtn ${SUIT_RED[s]?'red':'black'}" data-s="${s}" aria-label="${SUIT_NAME[s]}">${SUIT_SYM[s]}</button>`).join('')}</div>`);
   ov.querySelectorAll('.suitbtn').forEach(b=>b.onclick=()=>{ net.emit('chooseTrump',{suit:b.dataset.s}); closeModal('trump'); });
 }
 /* ---------- solo stats (persisted per browser; solo mode only) ---------- */
@@ -556,11 +573,11 @@ function recordSoloResult(we,they){
 function statsHtml(s){
   if(!s||!s.games) return '';
   const pct=Math.round(100*s.wins/s.games);
-  const streakTxt=s.streak>0?`${s.streak}-win streak 🔥`:s.streak<0?`${-s.streak}-loss streak`:'—';
+  const streakTxt=s.streak>0?`${s.streak}-win streak <span aria-hidden="true">🔥</span>`:s.streak<0?`${-s.streak}-loss streak`:'—';
   const bl=s.byLevel[myDiff]; const blTxt=bl&&bl.games?` · vs ${myDiff}: ${bl.wins}/${bl.games}`:'';
   return `<div class="summary" style="margin-top:10px">
     <div class="row big"><span>Your record vs bots</span><span>${s.wins}–${s.losses}${s.ties?'–'+s.ties:''} (${pct}%)</span></div>
-    <div class="row" style="opacity:.7;font-size:12px"><span>${s.games} matches · ${streakTxt} · best ${s.bestStreak}W${blTxt}</span><span></span></div>
+    <div class="row" style="color:var(--dim);font-size:12px"><span>${s.games} matches · ${streakTxt} · best ${s.bestStreak}W${blTxt}</span><span></span></div>
   </div>`;
 }
 function renderDealModal(){
@@ -573,7 +590,7 @@ function renderDealModal(){
   let matchHtml='';
   if(done){
     const weSc=r.cumulative[myTeam], theySc=r.cumulative[1-myTeam];
-    const res= weSc>theySc?'<span class="win">Your team wins! 🏆</span>':weSc<theySc?'<span class="lose">Your team loses.</span>':'A tie!';
+    const res= weSc>theySc?'<span class="win">Your team wins! <span aria-hidden="true">🏆</span></span>':weSc<theySc?'<span class="lose">Your team loses.</span>':'A tie!';
     let stats=null;
     if(net&&net.solo&&!statsRecorded){ statsRecorded=true; stats=recordSoloResult(weSc,theySc); }
     matchHtml=`<p style="font-size:16px;font-weight:800">Final — We ${weSc} : They ${theySc}<br>${res}</p>`+statsHtml(stats);
@@ -583,14 +600,14 @@ function renderDealModal(){
     <div class="summary">
       ${line(`${TEAM_LBL[r.play]} (declared ${SUIT_SYM[r.trump]})`,teamWord(r.play),r.playPts+' pts')}
       ${line(`${TEAM_LBL[r.opp]}`,teamWord(r.opp),r.oppPts+' pts')}
-      <div class="row" style="opacity:.7;font-size:12px"><span>roem this deal</span><span>${r.totalRoem}</span></div>
+      <div class="row" style="color:var(--dim);font-size:12px"><span>roem this deal</span><span>${r.totalRoem}</span></div>
       ${(r.pitPlay||r.pitOpp)?`<div class="row"><span class="win">PIT +100</span><span>${TEAM_LBL[r.pitPlay?r.play:r.opp]}</span></div>`:''}
       <hr style="border-color:#ffffff22">
       <div class="row big"><span class="${teamWord(myTeam)}">We total</span><span>${r.cumulative[myTeam]}</span></div>
       <div class="row big"><span class="${teamWord(1-myTeam)}">They total</span><span>${r.cumulative[1-myTeam]}</span></div>
     </div>
     ${matchHtml}
-    ${done?'<button class="btn" id="againBtn">New match</button>':'<button class="btn" id="nextBtn">Next deal ▶</button><p style="margin-top:10px;font-size:11px;opacity:.6">auto-continues shortly…</p>'}
+    ${done?'<button class="btn" id="againBtn">New match</button>':'<button class="btn" id="nextBtn">Next deal <span aria-hidden="true">▶</span></button><p style="margin-top:10px;font-size:12px">auto-continues shortly…</p>'}
   `);
   const nx=ov.querySelector('#nextBtn'); if(nx) nx.onclick=()=>{ net.emit('next'); closeModal('deal'); };
   const ag=ov.querySelector('#againBtn'); if(ag) ag.onclick=()=>net.emit('newMatch');
@@ -623,6 +640,7 @@ lastTrickSw.onclick=e=>{ e.stopPropagation(); setLastTrick(lastTrickSw.getAttrib
 lastTrickSw.setAttribute('aria-checked',showLastTrick);   // reflect persisted state
 setCheat(showCheat);                                      // reflect persisted state
 document.getElementById('cheatClose').onclick=()=>setCheat(false);
+document.querySelectorAll('.pop-row').forEach(r=>r.addEventListener('click',e=>{ const sw=r.querySelector('.switch'); if(sw&&e.target!==sw){ e.stopPropagation(); sw.click(); } }));
 /* ---------- theme picker (Grand Casino / Bruine Kroeg / Dark Mode) ---------- */
 const THEME_NAME={a:'Grand Casino',b:'Bruine Kroeg',c:'Dark Mode'};
 const THEME_BAR={a:'#0a5730',b:'#2b2018',c:'#12161c'};   // mobile status-bar tint
