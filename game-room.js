@@ -112,7 +112,7 @@ class GameRoom {
     // fill empty seats with bots
     for (let s = 0; s < 4; s++) if (!this.seats[s]) this.seats[s] = { playerId: 'bot' + s, name: 'Bot ' + SEAT_LABEL[s], isBot: true, connected: true };
     // Random starting dealer each match, so the host (seat 0) isn't always first to choose trump.
-    this.g = { deal: 0, cumulative: [0, 0], firstDealer: Math.floor(Math.random() * 4) };
+    this.g = { deal: 0, cumulative: [0, 0], results: [], firstDealer: Math.floor(Math.random() * 4) };
     this.log = [];
     this.addLog('deal', `Match start — ${this.matchDeals} deals, Rotterdam rules. North &amp; South vs East &amp; West. Bots: <b>${this.botLevel}</b>.`);
     this.newDeal();
@@ -253,6 +253,9 @@ class GameRoom {
       deal: g.deal, play, opp, playPts, oppPts, nat, pitPlay, pitOpp, awarded, totalRoem,
       trump: g.trump, chooser: g.chooser, cumulative: g.cumulative.slice(),
     };
+    // one compact row per deal for the Wij/Zij score pad (per team: points awarded and roem)
+    g.results.push({ deal: g.deal, play, nat, pit: pitPlay ? play : pitOpp ? opp : -1,
+      awarded: awarded.slice(), roem: g.dealRoem.slice(), trump: g.trump });
     this.phase = g.deal >= this.matchDeals ? 'matchover' : 'scored';
     this.broadcast();
     if (this.phase === 'scored') this.after(this.timings.dealAuto, () => this.advance());
@@ -345,6 +348,7 @@ class GameRoom {
       hand: mine, legal,
       needTrump: this.phase === 'choosing' && mySeat === g.chooser,
       lastResult: g.lastResult,
+      results: g.results || [],
     });
   }
 }

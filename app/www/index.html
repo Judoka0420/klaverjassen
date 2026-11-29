@@ -7,13 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<meta name="theme-color" content="#0a5730" />
+<meta name="theme-color" content="#2b2018" />
+<meta name="color-scheme" content="dark" />
 <style>
-  :root{   /* Theme A · Grand Casino (default) */
+  :root{   /* Theme A · Grand Casino (Bruine Kroeg is the default for new installs) */
     --felt:#0b6b3a;--felt2:#0a5730;--felt3:#063d22;--gold:#e8c766;--card:#fbfbf5;--red:#c62828;--black:#1c1c1c;
     --panel:#0e2a1d;--panelbd:#1c4a34;--txt:#eaf3ec;--dim:#9ab6a6;--we:#5db3ff;--they:#ff9d6b;
     --body:#06301c;--btn:#0a3d27;--btnhov:#0e4c31;--goldink:#241f08;--tileink:#5a5a55;
-    --pop:#07281bf5;--pophov:#0e4c3155;--ltbg:#04180e;--logbg:#0a3d2755;--backbd:#ffffff55;
+    --pop:#07281b;--scrim:#02150cd0;--pophov:#0e4c3155;--ltbg:#04180e;--logbg:#0a3d2755;--backbd:#ffffff55;
     --roembg:#3a300f88;--dealbg:#0a2c4655;--natbg:#4a1414aa;
     --cardbk:repeating-linear-gradient(45deg,#123f8a,#123f8a 5px,#1b53b0 5px,#1b53b0 10px);
   }
@@ -21,18 +22,18 @@
     --felt:#6b4a2b;--felt2:#5a3d24;--felt3:#3f2b18;--gold:#c99a3c;--card:#f3e9d2;--red:#a3241d;--black:#2a1e14;
     --panel:#2b2018;--panelbd:#4a3720;--txt:#f4e8cf;--dim:#bb9d78;--we:#7fb0e0;--they:#e0a06b;
     --body:#3a2817;--btn:#4a3720;--btnhov:#5c4527;--goldink:#26200c;--tileink:#6a5640;
-    --pop:#2b2018f7;--pophov:#5c452766;--ltbg:#241a12;--logbg:#4a372055;--backbd:#c99a3c66;
+    --pop:#2b2018;--scrim:#140c05d0;--pophov:#5c452766;--ltbg:#241a12;--logbg:#4a372055;--backbd:#c99a3c66;
     --roembg:#4a3a1288;--dealbg:#26384e66;--natbg:#4a201aaa;
     --cardbk:repeating-linear-gradient(45deg,#7a2620,#7a2620 5px,#8f2d24 5px,#8f2d24 10px);
   }
   :root[data-theme="b"] #table{background:
     repeating-linear-gradient(91deg,#5a3d24 0,#5a3d24 5px,#573a22 5px,#573a22 11px),
     linear-gradient(180deg,#6b4a2b,#4a3018)}
-  :root[data-theme="c"]{   /* Dark Mode */
+  :root[data-theme="c"]{   /* Night */
     --felt:#1a1c22;--felt2:#141519;--felt3:#0f0e0c;--gold:#e7c877;--card:#e6e9ef;--red:#c62828;--black:#1c1c1c;
     --panel:#12161c;--panelbd:#29323f;--txt:#e6edf3;--dim:#8b949e;--we:#6cb2ff;--they:#ffab7a;
     --body:#0e0f12;--btn:#1b212b;--btnhov:#242c38;--goldink:#26200c;--tileink:#4f5560;
-    --pop:#161b22f7;--pophov:#242c3866;--ltbg:#12161c;--logbg:#1b212b66;--backbd:#e7c87766;
+    --pop:#161b22;--scrim:#050608d0;--pophov:#242c3866;--ltbg:#12161c;--logbg:#1b212b66;--backbd:#e7c87766;
     --roembg:#3a320f88;--dealbg:#16324e66;--natbg:#4a1a1aaa;
     --cardbk:repeating-linear-gradient(45deg,#26221a,#26221a 5px,#332c1f 5px,#332c1f 10px);
   }
@@ -56,7 +57,8 @@
   .pop-hd{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;padding:4px 6px 8px}
   .pop-row{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 6px;cursor:pointer;border-radius:8px;color:var(--txt);font-size:12.5px;font-weight:600}
   .pop-row:hover{background:var(--pophov)}
-  .pop-row .pi{width:16px;text-align:center;opacity:.85}
+  .pop-row .pi,.theme-opt .pi{width:20px;display:inline-flex;justify-content:center;color:var(--dim)}
+  .ic{width:20px;height:20px;fill:currentColor;flex:none;vertical-align:-4px}
   .switch{margin-left:auto;position:relative;width:38px;height:21px;flex:none;padding:0;background:var(--btn);border:1px solid var(--panelbd);border-radius:999px;cursor:pointer;transition:background .18s,border-color .18s}
   .switch::after{content:"";position:absolute;top:50%;left:3px;width:15px;height:15px;border-radius:50%;background:var(--dim);transform:translateY(-50%);transition:transform .18s,background .18s}
   .switch[aria-checked="true"]{background:var(--gold);border-color:var(--gold)}
@@ -152,14 +154,14 @@
   #toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--goldink);font-weight:800;padding:8px 18px;border-radius:999px;box-shadow:0 4px 16px #0008;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:40;font-size:14px}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(4px)}
   #toast.err{background:#d24b4b;color:#fff}
-  .overlay{position:absolute;inset:0;overflow:auto;background:#02150cd0;backdrop-filter:blur(2px);display:flex;align-items:safe center;justify-content:center;z-index:50;padding:16px}
+  .overlay{position:absolute;inset:0;overflow:auto;background:var(--scrim);backdrop-filter:blur(2px);display:flex;align-items:safe center;justify-content:center;z-index:50;padding:16px}
   .modal{background:var(--panel);border:1px solid var(--panelbd);border-radius:14px;padding:22px 26px;max-width:460px;width:100%;box-shadow:0 12px 40px #000a;text-align:center}
   .modal h2{margin:0 0 6px;font-size:20px}.modal p{margin:4px 0 16px;color:var(--dim);font-size:13.5px;line-height:1.5}
   .field{display:flex;flex-direction:column;gap:5px;text-align:left;margin:10px 0}
   .field label{font-size:12px;color:var(--dim);font-weight:600}
   .field input{min-height:48px;background:var(--pop);border:1px solid var(--panelbd);border-radius:8px;color:var(--txt);padding:10px 12px;font-size:15px}
   .field input:focus{outline:none;border-color:var(--gold)}
-  .row2{display:flex;gap:10px}.row2 input{flex:1;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+  .row2{display:flex;gap:10px}.row2 input{flex:1;min-width:0;min-height:48px;background:var(--pop);border:1px solid var(--panelbd);border-radius:8px;color:var(--txt);padding:10px 12px;font-size:15px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
   .btn{min-height:48px;background:var(--gold);color:var(--goldink);border:0;border-radius:8px;padding:11px 22px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px #0006}
   .btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.45;cursor:not-allowed}
   .btn.sec{background:var(--btn);color:var(--txt);border:1px solid var(--panelbd);font-weight:600}
@@ -171,7 +173,28 @@
   @media(hover:hover){.suitbtn:hover{transform:translateY(-6px);border-color:var(--gold)}}
   .suitbtn.red{color:var(--red)}.suitbtn.black{color:var(--black)}
   .summary{text-align:left;font-size:13.5px;line-height:1.7;background:var(--logbg);border-radius:10px;padding:12px 16px;margin:8px 0 16px}
-  .summary .row{display:flex;justify-content:space-between}.summary .big{font-size:16px;font-weight:800}
+  .summary .row{display:flex;justify-content:space-between}
+  /* Wij/Zij score pad: the paper pad klaverjassen is scored on at the café. Paper and ink in every theme. */
+  @font-face{font-family:"KJ Pad";src:url(fonts/caveat-pad.woff2) format("woff2");font-weight:400 700;font-display:swap}
+  .padcap{text-align:left;font-size:14px;line-height:1.5;margin:0 0 10px;color:var(--txt)}
+  .pad{--paper:#f5efdf;--ink:#1d3461;--rule:#b9cbe0;--margin:#d9534f;--faint:#56627a;
+     position:relative;background:var(--paper);color:var(--ink);border-radius:4px;margin:0 0 14px;padding:6px 10px 8px 0;
+     box-shadow:0 6px 18px #0007,inset 0 0 0 1px #0000000f;text-align:left;font-variant-numeric:tabular-nums}
+  .pad::before{content:"";position:absolute;top:0;bottom:0;left:34px;border-left:2px solid var(--margin);opacity:.55}
+  .pad-row{display:grid;grid-template-columns:34px 1fr 1fr 64px;align-items:end;min-height:22px;border-bottom:1px solid var(--rule)}
+  .pad-row>span{padding:0 6px;line-height:1.15}
+  .pad-n{font-size:11px;color:var(--faint);text-align:right;padding-right:8px!important;align-self:center}
+  .pad-v{font-family:"KJ Pad","Segoe Print","Comic Sans MS",cursive;font-size:20px;font-weight:600;text-align:right}
+  .pad-note{font-size:12px;color:var(--faint);text-align:right;align-self:center;white-space:nowrap}
+  .pad-hd .pad-v{font-size:22px;font-weight:700}
+  .pad-hd{border-bottom:2px solid var(--ink)}
+  .pad-row.cur{background:#fff6c8}
+  .pad-v.nat{color:#b3261e}
+  .pad-v.nat s{text-decoration-thickness:2px}
+  .pad-v.decl{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .pad-tot{border-top:2px solid var(--ink);border-bottom:0}
+  .pad-tot .pad-v{font-size:24px;font-weight:700}
+  .pad .red{color:#b3261e}.summary .big{font-size:16px;font-weight:800}
   .win{color:#7ee0a0}.lose{color:#ff8a8a}
   /* lobby seat picker */
   .lobbyseats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
@@ -262,7 +285,7 @@
     .pop{top:calc(100% + 6px);right:8px;width:min(240px,calc(100vw - 16px))}
   }
 </style>
-<script>(function(){try{var t=localStorage.getItem('kj_theme');if(t==='b'||t==='c')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('kj_theme');}catch(e){}if(!t)t='b';if(t==='b'||t==='c')document.documentElement.setAttribute('data-theme',t);})();</script>
 </head>
 <body>
 <div id="app">
@@ -273,19 +296,19 @@
       <div class="score"><span id="theyLbl" class="they">They</span><span class="pill they" id="scoreThey">0</span></div>
       <span class="pill" id="dealPill" style="display:none">Deal <b id="dealNo">1</b>/16</span>
       <div class="gearwrap">
-        <button id="viewBtn" class="tbtn" aria-expanded="false" aria-haspopup="true"><span aria-hidden="true">⚙</span> View</button>
+        <button id="viewBtn" class="tbtn" aria-expanded="false" aria-haspopup="true"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-120q-17 0-28.5-11.5T440-160v-160q0-17 11.5-28.5T480-360q17 0 28.5 11.5T520-320v40h280q17 0 28.5 11.5T840-240q0 17-11.5 28.5T800-200H520v40q0 17-11.5 28.5T480-120Zm-320-80q-17 0-28.5-11.5T120-240q0-17 11.5-28.5T160-280h160q17 0 28.5 11.5T360-240q0 17-11.5 28.5T320-200H160Zm160-160q-17 0-28.5-11.5T280-400v-40H160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520h120v-40q0-17 11.5-28.5T320-600q17 0 28.5 11.5T360-560v160q0 17-11.5 28.5T320-360Zm160-80q-17 0-28.5-11.5T440-480q0-17 11.5-28.5T480-520h320q17 0 28.5 11.5T840-480q0 17-11.5 28.5T800-440H480Zm160-160q-17 0-28.5-11.5T600-640v-160q0-17 11.5-28.5T640-840q17 0 28.5 11.5T680-800v40h120q17 0 28.5 11.5T840-720q0 17-11.5 28.5T800-680H680v40q0 17-11.5 28.5T640-600Zm-480-80q-17 0-28.5-11.5T120-720q0-17 11.5-28.5T160-760h320q17 0 28.5 11.5T520-720q0 17-11.5 28.5T480-680H160Z"/></svg> View</button>
         <div id="viewPop" class="pop" role="menu">
           <div class="pop-hd">View</div>
-          <div class="pop-row"><span class="pi" aria-hidden="true">🕓</span>Last trick<button class="switch" id="lastTrickSw" role="switch" aria-checked="true" aria-label="Last-trick recap"></button></div>
-          <div class="pop-row"><span class="pi" aria-hidden="true">🃏</span>Cheat sheet<button class="switch" id="cheatSw" role="switch" aria-checked="true" aria-label="Card cheat sheet"></button></div>
+          <div class="pop-row"><span class="pi"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M480-120q-126 0-223-76.5T131-392q-4-15 6-27.5t27-14.5q16-2 29 6t18 24q24 90 99 147t170 57q117 0 198.5-81.5T760-480q0-117-81.5-198.5T480-760q-69 0-129 32t-101 88h70q17 0 28.5 11.5T360-600q0 17-11.5 28.5T320-560H160q-17 0-28.5-11.5T120-600v-160q0-17 11.5-28.5T160-800q17 0 28.5 11.5T200-760v54q51-64 124.5-99T480-840q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-480q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-120Zm40-376 100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11L452-452q-6-6-9-13.5t-3-15.5v-159q0-17 11.5-28.5T480-680q17 0 28.5 11.5T520-640v144Z"/></svg></span>Last trick<button class="switch" id="lastTrickSw" role="switch" aria-checked="true" aria-label="Last-trick recap"></button></div>
+          <div class="pop-row"><span class="pi"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m615-395 31-112q4-12-.5-24T630-551l-95-65q-8-6-17.5-2.5T505-605l-31 112q-4 12 .5 24t15.5 20l95 65q8 6 17.5 2.5T615-395ZM160-207l-33-16q-31-13-42-44.5t3-62.5l72-156v279Zm160 87q-33 0-56.5-24T240-201v-239l107 294q3 7 5 13.5t7 12.5h-39Zm206-5q-31 11-62-3t-42-45L245-662q-11-31 3-61.5t45-41.5l301-110q31-11 61.5 3t41.5 45l178 489q11 31-3 61.5T827-235L526-125Zm-28-75 302-110-179-490-301 110 178 490Zm62-300Z"/></svg></span>Cheat sheet<button class="switch" id="cheatSw" role="switch" aria-checked="true" aria-label="Card cheat sheet"></button></div>
           <div class="pop-sep compact-only"></div>
-          <button class="theme-opt compact-only" id="menuRules" role="menuitem"><span class="pi" aria-hidden="true">📖</span>Rules</button>
-          <button class="theme-opt compact-only" id="menuLog" role="menuitem"><span class="pi" aria-hidden="true">📜</span>Game log</button>
+          <button class="theme-opt compact-only" id="menuRules" role="menuitem"><span class="pi"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg></span>Rules</button>
+          <button class="theme-opt compact-only" id="menuLog" role="menuitem"><span class="pi"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M240-80q-50 0-85-35t-35-85v-80q0-17 11.5-28.5T160-320h80v-536q0-7 6-9.5t11 2.5l29 29q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l32-32q6-6 14-6t14 6l32 32q6 6 14 6t14-6l29-29q5-5 11-2.5t6 9.5v656q0 50-35 85t-85 35H240Zm480-80q17 0 28.5-11.5T760-200v-560H320v440h320q17 0 28.5 11.5T680-280v80q0 17 11.5 28.5T720-160ZM400-680h160q17 0 28.5 11.5T600-640q0 17-11.5 28.5T560-600H400q-17 0-28.5-11.5T360-640q0-17 11.5-28.5T400-680Zm0 120h160q17 0 28.5 11.5T600-520q0 17-11.5 28.5T560-480H400q-17 0-28.5-11.5T360-520q0-17 11.5-28.5T400-560Zm280-40q-17 0-28.5-11.5T640-640q0-17 11.5-28.5T680-680q17 0 28.5 11.5T720-640q0 17-11.5 28.5T680-600Zm0 120q-17 0-28.5-11.5T640-520q0-17 11.5-28.5T680-560q17 0 28.5 11.5T720-520q0 17-11.5 28.5T680-480ZM240-160h360v-80H200v40q0 17 11.5 28.5T240-160Zm-40 0v-80 80Z"/></svg></span>Game log</button>
           <div class="pop-sep"></div>
           <div class="pop-hd">Theme</div>
-          <button class="theme-opt" data-theme="a" role="menuitemradio" aria-checked="true"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#0b6b3a,#e8c766)"></span>Grand Casino<span class="chk" aria-hidden="true">✓</span></button>
           <button class="theme-opt" data-theme="b" role="menuitemradio" aria-checked="false"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#6b4a2b,#f3e9d2)"></span>Bruine Kroeg<span class="chk" aria-hidden="true">✓</span></button>
-          <button class="theme-opt" data-theme="c" role="menuitemradio" aria-checked="false"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#12161c,#e7c877)"></span>Dark Mode<span class="chk" aria-hidden="true">✓</span></button>
+          <button class="theme-opt" data-theme="a" role="menuitemradio" aria-checked="true"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#0b6b3a,#e8c766)"></span>Grand Casino<span class="chk" aria-hidden="true">✓</span></button>
+          <button class="theme-opt" data-theme="c" role="menuitemradio" aria-checked="false"><span class="sw" aria-hidden="true" style="background:linear-gradient(135deg,#12161c,#e7c877)"></span>Night<span class="chk" aria-hidden="true">✓</span></button>
         </div>
       </div>
       <button id="leaveBtn" class="tbtn">Leave</button>
@@ -316,7 +339,7 @@
   <div id="side">
     <h1>Klaverjassen<small>Rotterdam rules · play with friends</small></h1>
     <div id="log" class="logl"></div>
-    <button id="rulesbtn"><span aria-hidden="true">📖</span> Rules &amp; obligations</button>
+    <button id="rulesbtn"><svg class="ic" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg> Rules &amp; obligations</button>
   </div>
 </div>
 
@@ -402,8 +425,8 @@ function showWelcome(){
     <div class="diffrow"><span class="difflbl">Bot difficulty</span><div class="diffbtns" id="wDiff">${
       ['easy','normal','hard','family'].map(l=>`<button class="diffbtn ${myDiff===l?'on':''}" data-l="${l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join('')
     }</div></div>
-    <button class="btn wide" id="soloBtn"><span aria-hidden="true">🤖</span> Play solo — offline</button>
-    <button class="btn wide" id="hostBtn"><span aria-hidden="true">🌐</span> Host a game with friends</button>
+    <button class="btn wide" id="soloBtn">Play solo — offline</button>
+    <button class="btn wide" id="hostBtn">Host a game with friends</button>
     <div class="sep">or join a friend's game</div>
     <div class="row2"><input id="jc" maxlength="4" placeholder="CODE" aria-label="Table code" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${preCode}"><button class="btn sec" id="joinBtn">Join</button></div>
     <p style="font-size:12px;margin-top:12px">Hosting & joining connect your phones directly (peer-to-peer). Everyone needs internet, but no server is required — keep the app open while you host.</p>
@@ -486,7 +509,7 @@ function renderSeats(){
       const vert=(pos===1||pos===3)?' vert':'';
       inner+=`<div class="backrow${vert}">${backs}</div>`;
     }
-    const nm=`<div class="name">${escapeHtml(s.name)}${meTag}${s.isBot?' <span aria-hidden="true">🤖</span>':''}</div>`;
+    const nm=`<div class="name">${escapeHtml(s.name)}${meTag}</div>`;
     const tag=`<div class="teamtag ${teamName}">${TEAM_LBL[s.team]}${s.present&&!s.connected&&!s.isBot?' · away':''}</div>`;
     inner = (pos===2)? nm+tag+inner : (pos===0? nm+tag : inner+nm+tag);
     el.innerHTML=inner;
@@ -595,7 +618,7 @@ function renderLobbyModal(){
     const s=st.seats.find(x=>x.seat===seat);
     const mine=seat===st.mySeat;
     const taken=s.present;
-    const who = taken? escapeHtml(s.name)+(s.isHost?' <span aria-hidden="true">👑</span><span class="sr"> (host)</span>':'')+(mine?' (you)':'') : 'Open — tap to sit';
+    const who = taken? escapeHtml(s.name)+(s.isHost?' (host)':'')+(mine?' (you)':'') : 'Open — tap to sit';
     return `<button class="lseat t${seat%2} ${mine?'mine':''} ${taken?'taken':''}" data-seat="${seat}" ${taken&&!mine?'aria-disabled="true"':''}>
       <div class="pos">${['South','West','North','East'][seat]} · ${TEAM_LBL[seat%2]}</div>
       <div class="who">${who}</div></button>`;
@@ -657,44 +680,72 @@ function recordSoloResult(we,they){
 function statsHtml(s){
   if(!s||!s.games) return '';
   const pct=Math.round(100*s.wins/s.games);
-  const streakTxt=s.streak>0?`${s.streak}-win streak <span aria-hidden="true">🔥</span>`:s.streak<0?`${-s.streak}-loss streak`:'—';
+  const streakTxt=s.streak>0?`${s.streak}-win streak`:s.streak<0?`${-s.streak}-loss streak`:'—';
   const bl=s.byLevel[myDiff]; const blTxt=bl&&bl.games?` · vs ${myDiff}: ${bl.wins}/${bl.games}`:'';
   return `<div class="summary" style="margin-top:10px">
     <div class="row big"><span>Your record vs bots</span><span>${s.wins}–${s.losses}${s.ties?'–'+s.ties:''} (${pct}%)</span></div>
     <div class="row" style="color:var(--dim);font-size:12px"><span>${s.games} matches · ${streakTxt} · best ${s.bestStreak}W${blTxt}</span><span></span></div>
   </div>`;
 }
+let dealTick=null;
+function padHtml(r,myTeam){
+  // rows come from st.results (one per deal); an older host only sends lastResult
+  const rows=(st.results&&st.results.length)?st.results:[{deal:r.deal,play:r.play,nat:r.nat,pit:r.pitPlay?r.play:r.pitOpp?r.opp:-1,awarded:r.awarded,trump:r.trump}];
+  const byDeal={}; rows.forEach(x=>byDeal[x.deal]=x);
+  const total=st.matchDeals||16;
+  const cell=(x,team)=>{
+    if(!x) return '<span class="pad-v"></span>';
+    const v=x.awarded[team];
+    if(x.nat&&x.play===team) return '<span class="pad-v nat"><s>nat</s></span>';
+    return `<span class="pad-v${x.play===team?' decl':''}">${v}</span>`;
+  };
+  let html=`<div class="pad" role="table" aria-label="Score pad, ${total} deals">
+    <div class="pad-row pad-hd" role="row"><span class="pad-n" role="columnheader">#</span><span class="pad-v" role="columnheader" aria-label="We">Wij</span><span class="pad-v" role="columnheader" aria-label="They">Zij</span><span class="pad-note"></span></div>`;
+  for(let d=1; d<=total; d++){
+    const x=byDeal[d];
+    const note=x?`<span class="${SUIT_RED[x.trump]?'red':''}">${SUIT_SYM[x.trump]||''}</span>${x.pit>=0?' pit':''}`:'';
+    html+=`<div class="pad-row${d===r.deal?' cur':''}" role="row"><span class="pad-n">${d}</span>${cell(x,myTeam)}${cell(x,1-myTeam)}<span class="pad-note">${note}</span></div>`;
+  }
+  html+=`<div class="pad-row pad-tot" role="row"><span class="pad-n"></span><span class="pad-v">${r.cumulative[myTeam]}</span><span class="pad-v">${r.cumulative[1-myTeam]}</span><span class="pad-note">total</span></div></div>`;
+  return html;
+}
 function renderDealModal(){
   if(openOverlays['deal']) return;
   const r=st.lastResult; if(!r) return;
   const done=st.phase==='matchover';
   const myTeam=(st.mySeat<0?0:st.mySeat)%2;
-  const teamWord=t=>t===myTeam?'we':'they';
-  const line=(lbl,cls,val)=>`<div class="row"><span class="${cls}">${lbl}</span><span>${val}</span></div>`;
+  const side=t=>t===myTeam?'We':'They';
+  const pit=(r.pitPlay||r.pitOpp)?` ${side(r.pitPlay?r.play:r.opp)} took every trick: pit, +100.`:'';
+  const caption = r.nat
+    ? `${side(r.play)} declared ${SUIT_SYM[r.trump]} and went <b>nat</b> (${r.playPts} to ${r.oppPts}), so ${side(r.opp).toLowerCase()} take all ${r.awarded[r.opp]}.${pit}`
+    : `${side(r.play)} declared ${SUIT_SYM[r.trump]} and made it, ${r.playPts} to ${r.oppPts}${r.totalRoem?` (roem ${r.totalRoem})`:''}.${pit}`;
   let matchHtml='';
   if(done){
     const weSc=r.cumulative[myTeam], theySc=r.cumulative[1-myTeam];
-    const res= weSc>theySc?'<span class="win">Your team wins! <span aria-hidden="true">🏆</span></span>':weSc<theySc?'<span class="lose">Your team loses.</span>':'A tie!';
+    const res= weSc>theySc?'<span class="win">Your team wins!</span>':weSc<theySc?'<span class="lose">Your team loses.</span>':'A tie!';
     let stats=null;
     if(net&&net.solo&&!statsRecorded){ statsRecorded=true; stats=recordSoloResult(weSc,theySc); }
-    matchHtml=`<p style="font-size:16px;font-weight:800">Final — We ${weSc} : They ${theySc}<br>${res}</p>`+statsHtml(stats);
+    matchHtml=`<p style="font-size:16px;font-weight:800">${res}</p>`+statsHtml(stats);
   }
   const ov=modal('deal',`
-    <h2>Deal ${r.deal} ${r.nat?'— NAT':'complete'}</h2>
-    <div class="summary">
-      ${line(`${TEAM_LBL[r.play]} (declared ${SUIT_SYM[r.trump]})`,teamWord(r.play),r.playPts+' pts')}
-      ${line(`${TEAM_LBL[r.opp]}`,teamWord(r.opp),r.oppPts+' pts')}
-      <div class="row" style="color:var(--dim);font-size:12px"><span>roem this deal</span><span>${r.totalRoem}</span></div>
-      ${(r.pitPlay||r.pitOpp)?`<div class="row"><span class="win">PIT +100</span><span>${TEAM_LBL[r.pitPlay?r.play:r.opp]}</span></div>`:''}
-      <hr style="border-color:#ffffff22">
-      <div class="row big"><span class="${teamWord(myTeam)}">We total</span><span>${r.cumulative[myTeam]}</span></div>
-      <div class="row big"><span class="${teamWord(1-myTeam)}">They total</span><span>${r.cumulative[1-myTeam]}</span></div>
-    </div>
+    <h2>${done?'Match over':`Deal ${r.deal}${r.nat?': nat':''}`}</h2>
+    <p class="padcap">${caption}</p>
+    ${padHtml(r,myTeam)}
     ${matchHtml}
-    ${done?'<button class="btn" id="againBtn">New match</button>':'<button class="btn" id="nextBtn">Next deal <span aria-hidden="true">▶</span></button><p style="margin-top:10px;font-size:12px">auto-continues shortly…</p>'}
+    ${done?'<button class="btn" id="againBtn">New match</button>':'<button class="btn" id="nextBtn">Next deal</button><p id="dealCount" style="margin-top:10px;font-size:12px" aria-live="off"></p>'}
   `);
   const nx=ov.querySelector('#nextBtn'); if(nx) nx.onclick=()=>{ net.emit('next'); closeModal('deal'); };
   const ag=ov.querySelector('#againBtn'); if(ag) ag.onclick=()=>net.emit('newMatch');
+  // countdown to the automatic next deal (the room's dealAuto timer)
+  clearInterval(dealTick);
+  const cnt=ov.querySelector('#dealCount');
+  if(cnt){
+    const ms=(self.KJGameRoom&&KJGameRoom.DEFAULT_TIMINGS&&KJGameRoom.DEFAULT_TIMINGS.dealAuto)||10000;
+    const end=Date.now()+ms;
+    const tick=()=>{ if(!document.body.contains(cnt)){ clearInterval(dealTick); return; }
+      const left=Math.max(0,Math.ceil((end-Date.now())/1000)); cnt.textContent=left>0?`Next deal starts in ${left} s`:'Starting…'; };
+    tick(); dealTick=setInterval(tick,500);
+  }
 }
 
 /* ---------- cheat sheet ---------- */
@@ -733,17 +784,19 @@ function placeCheat(){
 placeCheat(); compactMQ.addEventListener('change',placeCheat);
 document.getElementById('cheatClose').onclick=()=>setCheat(false);
 document.querySelectorAll('.pop-row').forEach(r=>r.addEventListener('click',e=>{ const sw=r.querySelector('.switch'); if(sw&&e.target!==sw){ e.stopPropagation(); sw.click(); } }));
-/* ---------- theme picker (Grand Casino / Bruine Kroeg / Dark Mode) ---------- */
-const THEME_NAME={a:'Grand Casino',b:'Bruine Kroeg',c:'Dark Mode'};
-const THEME_BAR={a:'#0a5730',b:'#2b2018',c:'#12161c'};   // mobile status-bar tint
-let theme=localStorage.getItem('kj_theme')||'a';
-if(!THEME_NAME[theme]) theme='a';   // fall back if an unknown/legacy id was stored
+/* ---------- theme picker (Bruine Kroeg / Grand Casino / Night) ---------- */
+const THEME_NAME={a:'Grand Casino',b:'Bruine Kroeg',c:'Night'};
+const THEME_BAR={a:'#0e2a1d',b:'#2b2018',c:'#12161c'};   // status and navigation bars match the top bar (--panel)
+let theme=null; try{ theme=localStorage.getItem('kj_theme'); }catch(e){} theme=theme||'b';   // Bruine Kroeg for new installs
+if(!THEME_NAME[theme]) theme='b';   // fall back if an unknown/legacy id was stored
 function applyTheme(t,announce){
   theme=t;
   if(t==='a') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme',t);
   localStorage.setItem('kj_theme',t);
   const meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.setAttribute('content',THEME_BAR[t]);
+  const C=window.Capacitor, SB=C&&C.Plugins&&C.Plugins.SystemBars;   // native app: tint the status and navigation bars
+  if(SB&&SB.setColor) SB.setColor({color:THEME_BAR[t]}).catch(()=>{});
   document.querySelectorAll('.theme-opt').forEach(o=>o.setAttribute('aria-checked',o.dataset.theme===t));
   if(announce && typeof toast==='function') toast('Theme: '+THEME_NAME[t]);
 }

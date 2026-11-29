@@ -18,6 +18,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(UpdaterPlugin.class);   // self-update helper (see UpdaterPlugin.java)
         registerPlugin(ShareTextPlugin.class); // share sheet for the table code
+        registerPlugin(SystemBarsPlugin.class); // status and navigation bar colour per theme
         super.onCreate(savedInstanceState);
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
